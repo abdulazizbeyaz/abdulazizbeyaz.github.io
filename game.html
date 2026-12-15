@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kodlama Macerası - 1. Sınıf Kodlama Oyunu</title>
+    <!-- CSS Dosyasını Bağla -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">
+      🔇 <span>Müziği Aç</span>
+    </button>
+
+    <div id="game-wrapper">
+      <div class="home-screen" id="homeScreen">
+        <div class="bg-shapes">
+          <div class="shape">☁️</div>
+          <div class="shape">🍃</div>
+          <div class="shape">⭐</div>
+          <div class="shape">❄️</div>
+          <div class="shape">🎈</div>
+        </div>
+
+        <div class="home-header">
+          <div class="grade-badge">🎒 1. SINIF</div>
+          <h1 class="home-title">🚀 Kodlama Macerası 🚀</h1>
+          <div class="home-subtitle">
+            Mevsimleri keşfet, engelleri aş, altın paraları topla! 🎯
+          </div>
+        </div>
+
+        <div class="theme-grid">
+          <div class="theme-card spring" onclick="startTheme('spring')">
+            <div class="theme-icon">🌸</div>
+            <div class="theme-name">İlkbahar</div>
+            <div class="theme-hint">Çiçekler açıyor! 🌷</div>
+          </div>
+          <div class="theme-card summer" onclick="startTheme('summer')">
+            <div class="theme-icon">🏖️</div>
+            <div class="theme-name">Yaz</div>
+            <div class="theme-hint">Güneşli günler! ☀️</div>
+          </div>
+          <div class="theme-card autumn" onclick="startTheme('autumn')">
+            <div class="theme-icon">🍂</div>
+            <div class="theme-name">Sonbahar</div>
+            <div class="theme-hint">Yapraklar dökülüyor! 🍁</div>
+          </div>
+          <div class="theme-card winter" onclick="startTheme('winter')">
+            <div class="theme-icon">⛄</div>
+            <div class="theme-name">Kış</div>
+            <div class="theme-hint">Kar yağıyor! ❄️</div>
+          </div>
+        </div>
+
+        <div class="developer-footer">
+          <div class="dev-name">💻 Geliştirici: Abdulaziz BEYAZ</div>
+          <div class="dev-uni">
+            Hacettepe Üniversitesi Eğitim Fakültesi - Bilgisayar ve Öğretim
+            Teknolojileri Öğretmenliği
+          </div>
+          <div class="dev-links">
+            <a href="https://github.com/azovayt" target="_blank">🐙 github.com/azovayt</a>
+            <a href="https://linkedin.com/in/azovayt" target="_blank">💼 linkedin.com/in/azovayt</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-screen" id="gameScreen">
+        <div class="top-bar">
+          <button class="btn-back" onclick="goHome()">← Ana Menü</button>
+          <div class="theme-display" id="themeDisplay">Kış</div>
+          <div class="coin-counter">
+            <span class="coin-icon">🪙</span>
+            <span id="coinCount">0/0</span>
+          </div>
+          <div class="level-indicator" id="levelIndicator"></div>
+          <div class="level-text" id="levelText">Seviye 1/10</div>
+        </div>
+
+        <div class="middle-area">
+          <div class="left-panel">
+            <div class="board" id="board"></div>
+            <div class="action-buttons">
+              <button class="btn-run" onclick="runCode()">▶️ Çalıştır</button>
+              <button class="btn-reset" onclick="resetGame()">🔄 Sıfırla</button>
+              <button class="btn-clear" onclick="clearWorkspace()">🗑️ Temizle</button>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-controls">
+              <div class="repeat-selector">
+                <div class="repeat-title">Kaç Kez?</div>
+                <div class="repeat-buttons">
+                  <button class="repeat-btn active" onclick="setRepeat(1)">1</button>
+                  <button class="repeat-btn" onclick="setRepeat(2)">2</button>
+                  <button class="repeat-btn" onclick="setRepeat(3)">3</button>
+                  <button class="repeat-btn" onclick="setRepeat(4)">4</button>
+                </div>
+              </div>
+              <div class="separator"></div>
+              <div class="direction-buttons">
+                <button class="dir-btn" onclick="addBlock('up')">⬆️</button>
+                <button class="dir-btn" onclick="addBlock('down')">⬇️</button>
+                <button class="dir-btn" onclick="addBlock('left')">⬅️</button>
+                <button class="dir-btn" onclick="addBlock('right')">➡️</button>
+              </div>
+            </div>
+
+            <div class="code-strip-container">
+              <div class="code-strip-label">
+                <span>📝 Kodların</span>
+                <span class="code-hint">💡 Bloğa tıklayarak sil</span>
+              </div>
+              <div class="code-strip" id="codeStrip">
+                <div class="code-strip-empty">Yukarıdaki oklara tıklayarak kod ekle 👆</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALLAR -->
+    <div class="modal" id="levelCompleteModal">
+      <div class="modal-content">
+        <div class="modal-icon">🎉</div>
+        <div class="modal-title">Tebrikler!</div>
+        <div class="modal-text" id="modalText">Seviyeyi tamamladın!</div>
+        <button class="btn-next" onclick="nextLevel()">Sonraki Seviye →</button>
+      </div>
+    </div>
+
+    <div class="modal" id="gameCompleteModal">
+      <div class="modal-content">
+        <div class="game-complete-icon">🏆</div>
+        <div class="game-complete-title">SÜPERSİN!</div>
+        <div class="game-complete-text">
+          Tüm seviyeleri tamamladın! Gerçek bir kodlama kahramanısın! 🌟
+        </div>
+        <button class="btn-home" onclick="goHomeFromComplete()">🏠 Ana Sayfaya Dön</button>
+      </div>
+    </div>
+
+    <div class="modal" id="failModal">
+      <div class="modal-content">
+        <div class="fail-icon" id="failIcon">🙈</div>
+        <div class="fail-title">Olamadı!</div>
+        <div class="fail-text" id="failText">Tekrar dene!</div>
+        <button class="btn-retry" onclick="retryLevel()">🔄 Tekrar Dene</button>
+      </div>
+    </div>
+
+    <!-- JavaScript Dosyalarını Bağla (defer: HTML yüklendikten sonra çalıştır) -->
+    <script src="js/music.js" defer></script>
+    <script src="js/game.js" defer></script>
+  </body>
+</html>
