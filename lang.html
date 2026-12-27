@@ -4,15 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b16">
-<meta name="description" content="Programlama dilleri sunumu: Derlenenler solda, yorumlananlar sağda — 12 dilde Merhaba Dünya!">
-<title>Merhaba Dünya! · Programlama Dilleri Sunumu</title>
+<meta name="description" content="Programlama dilleri sunumu: Makine dili (0-1), Assembly, derlenenler solda, yorumlananlar sağda — 14 dilde Merhaba Dünya!">
+<title>Merhaba Dünya! · Makine Dili, Assembly ve Programlama Dilleri</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230d1424'/%3E%3Ctext x='24' y='31' font-size='20' text-anchor='middle' fill='%2338bdf8' font-family='monospace' font-weight='bold'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
 <!--
   ═══════════════════════════════════════════════════════════════
-  MERHABA DÜNYA — Programlama Dilleri Etkileşimli Ders Sunumu
-  Kullanım: Dosyayı kaydet, çift tıkla, tarayıcıda açılır (internet GEREKMEZ).
-  Gezinme: ← → ok tuşları / tekerlek / kaydırma / alt köşedeki düğmeler
-  Enter: kodu çalıştır · F: tam ekran · M: ses · A+: büyük yazı
+  MERHABA DÜNYA — Etkileşimli Ders Sunumu (17 slayt)
+  Yeni: MAKİNE DİLİ (0-1, canlı kodlayıcı + bit oyunu) ve ASSEMBLY
+  (her komutun hex karşılığı eşleşik görünür, assembler+linker simülasyonu)
+  Kullanım: Kaydet, çift tıkla — internet GEREKMEZ.
+  ← → gezin · Enter çalıştır · F tam ekran · M ses · A+ büyük yazı
   ═══════════════════════════════════════════════════════════════
 -->
 <style>
@@ -21,7 +22,7 @@
   --ink:#070b16; --surface:#0d1424; --surface2:#111a2e; --overlay:#16203a;
   --line:#22304d; --text:#e8eefc; --muted:#9db0d6; --faint:#64769c;
   --blue:#38bdf8; --blue2:#3b82f6; --green:#4ade80; --lime:#a3e635;
-  --amber:#fbbf24; --red:#ff5c7a; --pink:#f472b6; --violet:#a78bfa;
+  --amber:#fbbf24; --red:#ff5c7a; --pink:#f472b6; --violet:#a78bfa; --cyan:#7dcfff;
   --t-kw:#ff7edb; --t-str:#9ece6a; --t-fn:#82aaff; --t-com:#7d8fb3;
   --t-num:#ff9e64; --t-type:#2ac3de; --t-pre:#e0af68; --t-builtin:#7dcfff;
   --mono:ui-monospace,"Cascadia Code","JetBrains Mono","Fira Code",Consolas,"SF Mono",Menlo,monospace;
@@ -65,7 +66,7 @@ button{font-family:inherit;color:inherit}
 /* ═══════════ ÜST ÇUBUK ═══════════ */
 #progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;background:#101828}
 #progress i{display:block;height:100%;width:0;transition:width .6s cubic-bezier(.2,.7,.2,1);
-  background:linear-gradient(90deg,var(--blue2),var(--blue),var(--green),var(--lime));
+  background:linear-gradient(90deg,var(--violet),var(--blue2),var(--blue),var(--green),var(--lime));
   box-shadow:0 0 12px rgba(56,189,248,.8)}
 #topbar{position:fixed;top:3px;left:0;right:0;height:var(--top);z-index:80;
   display:flex;align-items:center;gap:16px;padding:0 16px;
@@ -97,6 +98,7 @@ button{font-family:inherit;color:inherit}
 #sectionChip.k-interpreted{color:var(--green);border-color:#2f7d54}
 #sectionChip.k-hybrid{color:var(--amber);border-color:#8a6d1f}
 #sectionChip.k-final{color:var(--pink);border-color:#8a3d63}
+#sectionChip.k-foundation{color:var(--violet);border-color:#5b4a8a}
 #counter{font-family:var(--mono);font-size:.78rem;color:var(--muted);min-width:56px;text-align:center}
 .util{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
   color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:.25s;font-family:var(--mono);font-weight:800;font-size:.85rem}
@@ -136,12 +138,13 @@ button{font-family:inherit;color:inherit}
 
 /* ═══════════ ORTAK PARÇALAR ═══════════ */
 h1,h2,h3.mono{font-family:var(--mono)}
-.s-head{margin-bottom:clamp(16px,3vh,30px)}
+.s-head{margin-bottom:clamp(14px,2.6vh,26px)}
 .s-head h2{font-size:clamp(1.6rem,3.2vw,2.5rem);font-weight:800;letter-spacing:-.02em}
-.s-head .sub{color:var(--muted);margin-top:8px;font-size:clamp(.92rem,1.3vw,1.05rem);max-width:820px;line-height:1.55}
+.s-head .sub{color:var(--muted);margin-top:8px;font-size:clamp(.92rem,1.3vw,1.05rem);max-width:860px;line-height:1.55}
 .eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .grad-b{background:linear-gradient(90deg,#7dd3fc,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .grad-g{background:linear-gradient(90deg,#4ade80,#a3e635);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-v{background:linear-gradient(90deg,#8b5cf6,#d8b4fe);-webkit-background-clip:text;background-clip:text;color:transparent}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);
   border-radius:999px;padding:5px 12px;font-size:.8rem;color:var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -156,6 +159,7 @@ kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);backgr
   background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 24px;transition:.25s}
 .btn-ghost:hover{border-color:var(--blue);box-shadow:0 0 18px -6px rgba(56,189,248,.6);transform:translateY(-2px)}
 .btn-ghost:active{transform:scale(.97)}
+.btn-ghost.sm{padding:8px 16px;font-size:.82rem;border-radius:11px}
 .logo-svg{display:block;flex:none}
 .caret{display:inline-block;animation:blink 1s steps(2) infinite;color:var(--brand,#38bdf8);font-weight:400}
 @keyframes blink{50%{opacity:0}}
@@ -214,7 +218,7 @@ kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);backgr
 .spin{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:9px;
   border:2px solid var(--line);border-top-color:var(--brand);animation:rot .7s linear infinite}
 
-/* ═══════════ BORU HATTI (pipeline) ═══════════ */
+/* ═══════════ BORU HATTI ═══════════ */
 .pipeline{display:flex;align-items:stretch;gap:6px}
 .pnode{flex:none;min-width:76px;display:flex;flex-direction:column;align-items:center;gap:3px;
   padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);transition:.35s}
@@ -230,7 +234,7 @@ kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);backgr
 .plink.flow{background:repeating-linear-gradient(90deg,var(--brand) 0 6px,transparent 6px 12px);animation:dash .5s linear infinite}
 @keyframes dash{to{background-position:12px 0}}
 
-/* ═══════════ SLAYT 0 · KAPAK ═══════════ */
+/* ═══════════ SLAYT 1 · KAPAK ═══════════ */
 .cover-grid{display:grid;grid-template-columns:230px minmax(0,1fr) 230px;gap:26px;align-items:center}
 .cover-side{display:flex}
 .cs-card{width:100%;border-radius:18px;padding:18px;box-shadow:0 24px 60px -24px rgba(0,0,0,.65);transition:transform .2s ease-out}
@@ -246,9 +250,9 @@ kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);backgr
 .cover-core{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;min-width:0}
 .cover-core h1{font-size:clamp(2.4rem,6.2vw,5.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.08}
 .cover-core h1 span{display:inline-block}
-.lede{color:var(--muted);font-size:clamp(.95rem,1.4vw,1.12rem);max-width:640px;line-height:1.6}
+.lede{color:var(--muted);font-size:clamp(.95rem,1.4vw,1.12rem);max-width:660px;line-height:1.6}
 .lede b{color:var(--text)}
-.lede .lb{color:var(--blue)}.lede .lg{color:var(--green)}
+.lede .lb{color:var(--blue)}.lede .lg{color:var(--green)}.lede .lv{color:var(--violet)}
 .cover-term{width:min(660px,100%);text-align:left}
 .cover-term .ed-body,.cover-term .cover-out{transition:opacity .3s}
 .cover-term.wipe .ed-body,.cover-term.wipe .cover-out{opacity:.12}
@@ -263,7 +267,7 @@ kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);backgr
 .cover-cta{display:flex;flex-direction:column;align-items:center;gap:12px}
 .kbd-hint{font-size:.78rem;color:var(--faint)}
 
-/* ═══════════ SLAYT 1 · KAVRAM ═══════════ */
+/* ═══════════ SLAYT 2 · KAVRAM ═══════════ */
 .lanes{display:grid;grid-template-columns:1fr 1fr;gap:26px;position:relative}
 .vs{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:3;width:48px;height:48px;border-radius:50%;
   display:grid;place-items:center;background:var(--overlay);border:1px solid var(--line);
@@ -316,8 +320,116 @@ kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);backgr
 .lane-i .chip{border-color:#2f7d54;color:#c9f7d4}
 .concept-note{text-align:center;margin-top:clamp(14px,2.5vh,24px);color:var(--muted);font-size:1rem}
 .concept-note b{color:var(--text)}
+.concept-note .lv{color:var(--violet)}
 
-/* ═══════════ SLAYT 2 · HARİTA ═══════════ */
+/* ═══════════ SLAYT 3 · MAKİNE DİLİ ═══════════ */
+.bin-rain{position:absolute;top:0;left:2%;height:200%;z-index:0;pointer-events:none;user-select:none;
+  font-family:var(--mono);font-size:.78rem;line-height:1.55;letter-spacing:.35em;white-space:pre;
+  color:var(--violet);opacity:.07;animation:rain 24s linear infinite}
+.bin-rain.r2{left:auto;right:3%;color:var(--cyan);opacity:.055;animation-duration:31s}
+@keyframes rain{to{transform:translateY(-50%)}}
+.slide:not(.is-active) .bin-rain{animation-play-state:paused}
+.m-strip-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.m-strip-head .lbl{font-size:.95rem;color:var(--muted)}
+.m-strip-head .lbl b{color:var(--text);font-family:var(--mono)}
+.m-stat{font-family:var(--mono);font-size:.72rem;color:var(--violet);border:1px solid #5b4a8a;
+  border-radius:99px;padding:5px 12px;background:rgba(167,139,250,.08);white-space:nowrap}
+#mReadBtn{margin-left:auto;padding:10px 20px;font-size:.9rem}
+.bstrip{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.bcard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 7px;min-width:62px;
+  background:var(--surface);border:1px solid var(--line);border-radius:11px;transition:.25s}
+.bcard:hover{transform:translateY(-3px);border-color:var(--violet);box-shadow:0 0 16px -6px rgba(167,139,250,.55)}
+.bcard.multi{border-color:#8a6d1f;background:rgba(251,191,36,.07)}
+.bcard.multi .bc-char{color:var(--amber)}
+.bc-char{font-family:var(--mono);font-size:1.15rem;font-weight:800;line-height:1}
+.bc-bins{display:flex;gap:4px}
+.byte-cell{font-family:var(--mono);font-size:.58rem;letter-spacing:.03em;color:var(--muted);
+  padding:2px 4px;border-radius:5px;border:1px solid transparent;transition:.2s}
+.byte-cell.lit{background:rgba(167,139,250,.2);border-color:var(--violet);color:#fff;
+  box-shadow:0 0 12px -2px rgba(167,139,250,.8)}
+.bc-dec{font-family:var(--mono);font-size:.58rem;color:var(--faint)}
+.m-decode{font-family:var(--mono);font-weight:800;font-size:clamp(1.15rem,2.2vw,1.7rem);color:var(--violet);
+  text-shadow:0 0 20px rgba(167,139,250,.6);min-height:1.5em;opacity:0;transform:translateY(6px);transition:.4s}
+.m-decode.show{opacity:1;transform:none;animation:pop .45s cubic-bezier(.2,.7,.3,1.3)}
+.m-decode .p{color:var(--faint);margin-right:10px;font-weight:400}
+.m-foot{font-size:.82rem;color:var(--faint);margin:6px 0 14px;line-height:1.5}
+.m-foot b{color:var(--amber)}
+.m-panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.m-panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px 16px;
+  display:flex;flex-direction:column;gap:10px;min-width:0}
+.m-panel h3{font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;color:var(--violet)}
+.m-panel.pb h3{color:var(--cyan)}
+#encInput{width:100%;font-family:var(--mono);font-size:1rem;color:var(--text);
+  background:#0a101f;border:1px solid var(--line);border-radius:10px;padding:10px 14px;transition:.25s}
+#encInput:focus{outline:none;border-color:var(--violet);box-shadow:0 0 16px -4px rgba(167,139,250,.6)}
+.enc-presets{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.enc-preset{cursor:pointer;font-size:.74rem;font-family:var(--mono);color:var(--muted);
+  border:1px solid var(--line);background:var(--surface2);border-radius:99px;padding:4px 11px;transition:.2s}
+.enc-preset:hover{color:var(--violet);border-color:var(--violet)}
+.enc-out{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;background:#0a101f;border:1px solid var(--line);
+  border-radius:10px;padding:9px 11px;min-height:64px;max-height:118px;overflow-y:auto}
+.enc-g{display:inline-flex;gap:3px}
+.enc-b{font-family:var(--mono);font-size:.64rem;color:#c9d6f2;background:var(--surface2);
+  border:1px solid var(--line);border-radius:5px;padding:2px 5px;transition:.2s}
+.enc-g:hover .enc-b{border-color:var(--violet);color:#fff}
+.enc-g.multi .enc-b{border-color:#8a6d1f;color:var(--amber)}
+.enc-empty{color:var(--faint);font-style:italic;font-size:.85rem}
+.enc-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#encStats{font-family:var(--mono);font-size:.72rem;color:var(--violet)}
+.enc-legend{font-size:.68rem;color:var(--faint)}
+#encCopy{margin-left:auto}
+.bit-target{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:.9rem;color:var(--muted)}
+.bit-target b{color:var(--cyan);font-family:var(--mono);font-size:1.05rem}
+#bitStreak{font-family:var(--mono);font-size:.74rem;color:var(--amber)}
+.bit-row{display:flex;gap:7px;flex-wrap:wrap}
+.bit-sw{flex:1;min-width:46px;max-width:60px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;transition:.2s}
+.bit-sw .bit-b{font-family:var(--mono);font-size:1.25rem;font-weight:800;color:var(--faint);line-height:1}
+.bit-sw .bit-v{font-family:var(--mono);font-size:.6rem;color:var(--faint)}
+.bit-sw:hover{border-color:var(--cyan)}
+.bit-sw:active{transform:scale(.93)}
+.bit-sw.on{border-color:var(--cyan);background:rgba(125,207,255,.14);box-shadow:0 0 14px -4px rgba(125,207,255,.7)}
+.bit-sw.on .bit-b{color:var(--cyan)}
+.bit-sw.on .bit-v{color:var(--text)}
+.bit-sum{display:flex;align-items:center;gap:14px}
+#bitSum{font-family:var(--mono);font-size:1.3rem;font-weight:800;color:var(--text)}
+.bit-charbox{display:flex;align-items:center;gap:10px;margin-left:auto}
+#bitChar{font-family:var(--mono);font-size:2rem;font-weight:800;color:var(--cyan);line-height:1;
+  text-shadow:0 0 18px rgba(125,207,255,.6);min-width:1.2em;text-align:center}
+#bitChar.nochar{color:var(--faint);text-shadow:none}
+.bit-charlbl{font-size:.66rem;color:var(--faint);line-height:1.3}
+#bitFlash{font-size:.82rem;color:var(--green);font-weight:700;opacity:0;transition:.3s}
+#bitFlash.show{opacity:1;animation:pop .4s}
+.bit-btns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ═══════════ SLAYT 4 · ASSEMBLY ═══════════ */
+.asm-code{font-size:calc(clamp(.74rem,.4vw + .54rem,.94rem)*var(--ts));line-height:1.5;padding:10px 12px}
+.asm-cols{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:12px;padding:0 6px 7px;
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+.asm-row{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;
+  text-align:left;background:none;border:0;padding:1px 6px;border-radius:6px;cursor:pointer;
+  font:inherit;color:inherit;transition:background .2s,box-shadow .2s}
+.asm-row:hover{background:rgba(125,207,255,.07)}
+.asm-row:hover .hx{color:#ffd9a0}
+.asm-row.sel{background:rgba(125,207,255,.1);box-shadow:inset 3px 0 0 var(--brand)}
+.asm-row .ln{font-size:.85em}
+.hx{font-family:var(--mono);font-size:.72em;color:var(--t-pre);letter-spacing:.05em;white-space:nowrap;transition:.25s}
+.hx.hx-none{color:#3f5175}
+.asm-row.gen .hx{color:var(--green);text-shadow:0 0 10px rgba(74,222,128,.4)}
+.asm-explain{min-height:2.5em;display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);
+  border-left:3px solid var(--brand);border-radius:10px;padding:8px 13px;font-size:.84rem;color:var(--muted);line-height:1.45}
+.ladder{display:flex;flex-direction:column;gap:3px}
+.lad-r{display:flex;align-items:center;gap:10px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);
+  background:var(--surface);font-size:.8rem;color:var(--muted)}
+.lad-r code{font-family:var(--mono);font-size:.72rem;color:var(--faint);min-width:74px}
+.lad-r em{margin-left:auto;font-style:normal;font-size:.64rem;color:var(--faint)}
+.lad-r.cur{border-color:var(--brand);background:linear-gradient(90deg,var(--glow),var(--surface));color:var(--text)}
+.lad-r.cur code{color:var(--brand)}
+.lad-r.cur em{color:var(--brand)}
+.lad-a{font-family:var(--mono);font-size:.66rem;color:var(--faint);text-align:center;line-height:1}
+
+/* ═══════════ SLAYT 5 · HARİTA ═══════════ */
 .board{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .bcol{border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:9px}
 .bcol.left{background:linear-gradient(180deg,rgba(56,189,248,.06),transparent 60%)}
@@ -336,18 +448,25 @@ kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);backgr
 .row-code{font-family:var(--mono);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dce6ff}
 .row-arrow{color:var(--faint);font-family:var(--mono);transition:.25s}
 .row:hover .row-arrow{color:var(--brand)}
-.hybrid-note{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  padding:12px 18px;border-radius:14px;border:1px dashed var(--amber);background:rgba(251,191,36,.07);font-size:.9rem;color:var(--muted)}
-.hybrid-note b{color:var(--amber)}
-.hybrid-note .btn-ghost{margin-left:auto;padding:9px 18px;font-size:.85rem;border-color:#8a6d1f;color:var(--amber)}
-.hybrid-note .btn-ghost:hover{border-color:var(--amber);box-shadow:0 0 18px -6px rgba(251,191,36,.6)}
+.map-note{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:10px 16px;border-radius:14px;font-size:.88rem;color:var(--muted)}
+.map-note b{color:var(--text)}
+.map-note.fn{border:1px dashed var(--violet);background:rgba(167,139,250,.07)}
+.map-note.fn b{color:var(--violet)}
+.map-note.hy{border:1px dashed var(--amber);background:rgba(251,191,36,.07)}
+.map-note.hy b{color:var(--amber)}
+.map-note .btns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.map-note.fn .btn-ghost{border-color:#5b4a8a;color:var(--violet)}
+.map-note.fn .btn-ghost:hover{border-color:var(--violet);box-shadow:0 0 18px -6px rgba(167,139,250,.6)}
+.map-note.hy .btn-ghost{border-color:#8a6d1f;color:var(--amber)}
+.map-note.hy .btn-ghost:hover{border-color:var(--amber);box-shadow:0 0 18px -6px rgba(251,191,36,.6)}
 
 /* ═══════════ DİL SLAYTLARI ═══════════ */
 .lang-grid{display:grid;grid-template-columns:minmax(330px,5fr) 7fr;gap:clamp(20px,3vw,44px);
   align-items:center;grid-template-areas:"info stage"}
 .lang-grid.mirrored{grid-template-columns:7fr minmax(330px,5fr);grid-template-areas:"stage info"}
-.lang-info{grid-area:info;display:flex;flex-direction:column;gap:15px;min-width:0}
-.lang-stage{grid-area:stage;display:flex;flex-direction:column;gap:13px;min-width:0}
+.lang-info{grid-area:info;display:flex;flex-direction:column;gap:14px;min-width:0}
+.lang-stage{grid-area:stage;display:flex;flex-direction:column;gap:12px;min-width:0}
 .cat-tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;padding:6px 13px;border-radius:99px;
   border:1px solid currentColor;width:max-content;max-width:100%;box-shadow:0 0 16px -7px currentColor}
 .cat-compiled .cat-tag{color:var(--blue)}
@@ -372,7 +491,7 @@ kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);backgr
 .mode-chip{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--muted);
   border:1px dashed var(--line);padding:5px 11px;border-radius:99px;white-space:nowrap}
 
-/* ═══════════ SLAYT 13 · ARAFTAR ═══════════ */
+/* ═══════════ ARAFTAKİLER ═══════════ */
 .hybrid-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .hybrid-card{border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:11px;
   background:linear-gradient(170deg,rgba(251,191,36,.06),var(--surface))}
@@ -389,31 +508,32 @@ kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);backgr
 .hybrid-foot{text-align:center;margin-top:16px;color:var(--muted);font-size:.95rem}
 .hybrid-foot b{color:var(--amber)}
 
-/* ═══════════ SLAYT 14 · FİNAL ═══════════ */
+/* ═══════════ FİNAL ═══════════ */
 .final-center{text-align:center}
-.final-center .s-head{margin-bottom:10px}
+.final-center .s-head{margin-bottom:8px}
 .final-center .s-head .sub{margin-left:auto;margin-right:auto}
 #finalMsg{font-family:var(--mono);font-weight:800;font-size:clamp(1.7rem,3.8vw,3rem);min-height:1.5em;
-  margin:6px 0 14px;opacity:0;transform:scale(.92);transition:.5s cubic-bezier(.2,.7,.3,1.2)}
+  margin:4px 0 12px;opacity:0;transform:scale(.92);transition:.5s cubic-bezier(.2,.7,.3,1.2)}
 #finalMsg.show{opacity:1;transform:scale(1)}
-#finalMsg .gm{background:linear-gradient(90deg,#7dd3fc,#4ade80,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+#finalMsg .gm{background:linear-gradient(90deg,#a78bfa,#7dd3fc,#4ade80,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
 #finalMsg small{display:block;font-family:var(--sans);font-weight:600;font-size:.9rem;color:var(--muted);margin-top:4px}
-#chorusGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin-bottom:16px}
+#chorusGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:14px}
 .chorus-chip{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 12px;cursor:pointer;transition:.3s;min-width:0}
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 11px;cursor:pointer;transition:.3s;min-width:0}
 .chorus-chip:hover{transform:translateY(-3px);border-color:var(--brand)}
 .chorus-chip.said{border-color:var(--brand);box-shadow:0 0 22px -8px var(--glow2);
   background:linear-gradient(160deg,var(--glow),var(--surface))}
-.cc-head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.86rem}
+.cc-head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.82rem}
 .cc-head .logo-svg{width:24px;height:24px}
-.cc-line{font-family:var(--mono);font-size:.66rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.cc-out{color:var(--brand);font-weight:700;font-size:.78rem;text-shadow:0 0 12px var(--glow2);animation:pop .4s;display:inline-block}
-.recap{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;text-align:left;margin-bottom:18px}
-.recap-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-size:.82rem;color:var(--muted);line-height:1.5}
-.recap-card h5{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;margin-bottom:5px}
+.cc-line{font-family:var(--mono);font-size:.64rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cc-out{color:var(--brand);font-weight:700;font-size:.76rem;text-shadow:0 0 12px var(--glow2);animation:pop .4s;display:inline-block}
+.recap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:left;margin-bottom:16px}
+.recap-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:.8rem;color:var(--muted);line-height:1.5}
+.recap-card h5{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;margin-bottom:5px}
 .recap-card.rc-b{border-top:3px solid var(--blue)}.recap-card.rc-b h5{color:var(--blue)}
 .recap-card.rc-g{border-top:3px solid var(--green)}.recap-card.rc-g h5{color:var(--green)}
 .recap-card.rc-a{border-top:3px solid var(--amber)}.recap-card.rc-a h5{color:var(--amber)}
+.recap-card.rc-m{border-top:3px solid var(--violet)}.recap-card.rc-m h5{color:var(--violet)}
 .final-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 #chorusBtn:disabled{opacity:.7;cursor:wait}
 
@@ -437,20 +557,22 @@ kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);backgr
 @media (max-width:1120px){
   .cover-grid{grid-template-columns:1fr}
   .cover-side{display:none}
+  #chorusGrid{grid-template-columns:repeat(4,1fr)}
+  .recap{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:980px){
   .lang-grid,.lang-grid.mirrored{grid-template-columns:1fr;grid-template-areas:"info" "stage";gap:18px;align-items:start}
   .lang-head .logo-svg{width:54px;height:54px}
   .lanes{grid-template-columns:1fr}.vs{display:none}
   .hybrid-grid{grid-template-columns:1fr}
-  #chorusGrid{grid-template-columns:repeat(4,1fr)}
+  .m-panels{grid-template-columns:1fr}
   #sectionChip{display:none}
 }
 @media (max-width:820px){
   .board{grid-template-columns:1fr}
-  .recap{grid-template-columns:1fr}
   #hint{display:none}#hintTouch{display:block}
   .row{grid-template-columns:32px minmax(84px,auto) minmax(0,1fr) 14px;gap:10px}
+  .map-note .btns{margin-left:0}
 }
 @media (max-width:700px){
   :root{--top:56px}
@@ -464,24 +586,36 @@ kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);backgr
   #chorusGrid{grid-template-columns:repeat(3,1fr)}
   .run-hint{display:none}
   .ghost{font-size:7rem;top:9%}
+  .bin-rain{display:none}
+  #mReadBtn{margin-left:0}
+}
+@media (max-width:560px){
+  .recap{grid-template-columns:1fr}
 }
 @media (max-width:480px){
   #counter{display:none}
+  #dots{gap:3px}.dot{width:5px;height:5px}.dot.cur{width:14px}.dot-gap{width:3px}
   #chorusGrid{grid-template-columns:repeat(2,1fr)}
   .row-code{font-size:.68rem}
   .cat-tag{font-size:.6rem;letter-spacing:.1em}
+  .bcard{min-width:54px;padding:6px 5px}
+  .byte-cell{font-size:.52rem}
 }
 @media (max-height:760px) and (min-width:981px){
   .code{line-height:1.5;padding:10px 14px}
   .term-body{min-height:104px;max-height:150px}
-  .lang-info{gap:11px}
-  .s-head{margin-bottom:14px}
+  .lang-info{gap:10px}
+  .s-head{margin-bottom:12px}
   .pa{height:108px}
+  .asm-code{line-height:1.4}
+  .asm-explain{min-height:2.2em;padding:6px 12px}
+  .bcard{padding:6px 6px}
+  .enc-out{max-height:96px}
 }
 @media (prefers-reduced-motion:reduce){
   #track{transition-duration:.2s}
   .slide [data-a]{opacity:1!important;animation:none!important}
-  .aur,.pa,.pa *,.veil-gear,.caret{animation:none!important}
+  .aur,.pa,.pa *,.veil-gear,.caret,.bin-rain{animation:none!important}
   *{scroll-behavior:auto}
 }
 </style>
@@ -500,12 +634,12 @@ kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);backgr
 <header id="topbar">
   <button id="homeBtn" aria-label="Başa dön">
     <span class="brand-mark">&lt;/&gt;</span>
-    <span class="brand-txt">merhaba<b>dünya</b><span class="brand-sub">programlama dilleri</span></span>
+    <span class="brand-txt">merhaba<b>dünya</b><span class="brand-sub">0·1 → assembly → diller</span></span>
   </button>
   <nav id="dots" aria-label="Slaytlar"></nav>
   <div class="top-right">
     <span id="sectionChip">GİRİŞ</span>
-    <span id="counter" aria-live="polite">01 / 15</span>
+    <span id="counter" aria-live="polite">01 / 17</span>
     <button id="bigBtn" class="util" aria-label="Yazı boyutunu büyüt" aria-pressed="false" title="Büyük yazı (arka sıralar için)">A+</button>
     <button id="soundBtn" class="util" aria-label="Sesi kapat" aria-pressed="true" title="Ses (M)">
       <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
@@ -537,14 +671,40 @@ kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);backgr
 /* ═══════════════ YARDIMCILAR ═══════════════ */
 const $=(s,r)=>(r||document).querySelector(s);
 const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escA=s=>esc(s).replace(/"/g,'&quot;');
 const pad=n=>String(n).padStart(2,'0');
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,REDUCED?Math.min(ms,60):ms));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const bytesOf=s=>{if(window.TextEncoder)return[...new TextEncoder().encode(s)];
+ const u=unescape(encodeURIComponent(s));return[...u].map(c=>c.charCodeAt(0));};
+const bin8=n=>n.toString(2).padStart(8,'0');
 
-/* ═══════════════ DİL VERİLERİ ═══════════════ */
+/* ═══════════════ VERİ ═══════════════ */
 const OUT='Merhaba Dünya!';
+const MACHINE={id:'machine',name:'Makine Dili',color:'#a78bfa',color2:'#cdc3ff',file:'merhaba.bin',
+ line:'01001101 01100101 01110010'};
+const ASM={id:'asm',name:'Assembly',cat:'assembly',year:1949,author:'Kathleen Booth · ilk assembler',
+ color:'#7dcfff',color2:'#bfe9ff',file:'merhaba.asm',line:'int 0x80 ; çekirdeği çağır',
+ desc:'İnsan dilinin makineye en yakın hali: her satır, işlemcinin tek bir hareketi. mov "taşı", int "çağır" demektir.',
+ note:'Derleyici yerine <b>assembler</b> çevirir: her komut birkaç bayt olur. Sağdaki HEX sütunu bunun kanıtı! 🔍',
+ uses:['İşlemci komutları','Gömülü & sürücüler','Retro oyunlar 🕹️']};
+const ASM_HINT='👆 Bir satıra tıkla — ne yaptığını anlatayım!';
+const ASM_ROWS=[
+ {c:'section .data',h:null,e:'Veri bölümü: mesajımız bellekte burada durur.'},
+ {c:'  msg db "Merhaba Dünya!", 10',h:'4D 65 72 … 21 0A',e:'db = "bayt tanımla": harflerin baytları + 10 (yeni satır). Tam 16 bayt — makine dili slaytındakiyle birebir aynı!'},
+ {c:'section .text',h:null,e:'Kod bölümü: komutlar burada yaşar.'},
+ {c:'  global _start',h:null,e:'_start kapısını dışarı aç: program buradan başlar.'},
+ {c:'_start:',h:null,e:'Etiket: başlangıç noktası. Adres defterine yazılır.'},
+ {c:'  mov eax, 4    ; sys_write',h:'B8 04 00 00 00',e:'EAX kaydına 4 yaz: "yazma işlemi yapacağım" (sys_write numarası).'},
+ {c:'  mov ebx, 1    ; ekran',h:'BB 01 00 00 00',e:'EBX ← 1: hedef = ekran (stdout).'},
+ {c:'  mov ecx, msg  ; adres',h:'B9 •• •• •• ••',e:'ECX ← mesajın bellek adresi (••): ne yazılacak?'},
+ {c:'  mov edx, 16   ; bayt',h:'BA 10 00 00 00',e:'EDX ← 16: kaç bayt yazılacak? (0x10 = 16)'},
+ {c:'  int 0x80      ; çağır!',h:'CD 80',e:'Interrupt! İşlemci Linux çekirdeğine seslenir: "yaz!"'},
+ {c:'  mov eax, 1    ; sys_exit',h:'B8 01 00 00 00',e:'EAX ← 1: çıkış işlemi numarası.'},
+ {c:'  int 0x80',h:'CD 80',e:'Çekirdeği çağır: program güle güle der. 👋'}
+];
 const LANGS=[
 {id:'c',name:'C',cat:'compiled',year:1972,author:'Dennis Ritchie',color:'#659ad2',color2:'#9cc4ee',file:'merhaba.c',
  line:'printf("Merhaba Dünya!\\n");',
@@ -626,19 +786,18 @@ const LANGS=[
  code:'public class Merhaba {\n    public static void main(String[] args) {\n        System.out.println("Merhaba Dünya!");\n    }\n}',
  buildCmd:'javac Merhaba.java',runCmd:'java Merhaba',
  buildMsg:'javac bayt koda derliyor…',okMsg:'✓ Merhaba.class hazır (bayt kod)',
- hnote:'⛏ Minecraft Java Edition bu dille yazıldı!',
- desc:'Bir kere yaz, her yerde çalıştır.',note:'',uses:[]},
+ hnote:'⛏ Minecraft Java Edition bu dille yazıldı!'},
 {id:'csharp',name:'C#',cat:'hybrid',year:2000,author:'Anders Hejlsberg · Microsoft',color:'#c178d8',color2:'#e3b8f2',file:'Merhaba.cs',
  line:'Console.WriteLine("Merhaba Dünya!");',
  code:'// C# 9+: tek satır yeter!\nConsole.WriteLine("Merhaba Dünya!");',
  buildCmd:'dotnet build',runCmd:'dotnet run',
  buildMsg:'dotnet bayt koda derliyor…',okMsg:'✓ Merhaba.dll hazır (bayt kod)',
- hnote:'🎮 Unity oyunları C# ile kodlanır!',
- desc:'Microsoft\'un zarif dili.',note:'',uses:[]}
+ hnote:'🎮 Unity oyunları C# ile kodlanır!'}
 ];
-const byId=id=>LANGS.find(l=>l.id===id);
+const CHORUS=[MACHINE,ASM,...LANGS];
+const byId=id=>CHORUS.find(l=>l.id===id);
 
-/* ═══════════════ MİNİ SÖZDİZİMİ VURGULAYICI ═══════════════ */
+/* ═══════════════ SÖZDİZİMİ VURGULAYICI ═══════════════ */
 const HL={
  c:{kw:['int','void','return'],com:'//',pre:true},
  cpp:{kw:['int','return','using','namespace'],builtin:['std','cout','endl'],com:'//',pre:true},
@@ -651,11 +810,12 @@ const HL={
  ruby:{kw:['def','end','do','require'],builtin:['puts'],com:'#'},
  lua:{kw:['local','function','end'],com:'--'},
  java:{kw:['public','class','static','void','new','return'],builtin:['out'],com:'//'},
- csharp:{kw:['using','class','static','void','new','public','var'],builtin:['Console'],com:'//'}
+ csharp:{kw:['using','class','static','void','new','public','var'],builtin:['Console'],com:'//'},
+ asm:{kw:['mov','int','section','global','db','equ','xor','syscall'],builtin:['eax','ebx','ecx','edx','rax','rdi','rsi','rdx','msg','len','_start'],com:';',hex:true}
 };
 function highlight(src,id){
  const c=HL[id]||{kw:[]};const parts=[];
- if(c.com){const cs=c.com==='//'?'\\/\\/[^\\n]*':c.com==='#'?'#[^\\n]*':'--[^\\n]*';parts.push(['com',cs]);}
+ if(c.com){const cs=c.com==='//'?'\\/\\/[^\\n]*':c.com==='#'?'#[^\\n]*':c.com===';'?';[^\\n]*':'--[^\\n]*';parts.push(['com',cs]);}
  if(c.pre)parts.push(['pre','^[ \\t]*#[a-z]+[^\\n]*']);
  if(c.tag)parts.push(['kw','<\\?php|\\?>']);
  parts.push(['str','"(?:[^"\\\\\\n]|\\\\.)*"|\'(?:[^\'\\\\\\n]|\\\\.)*\'']);
@@ -664,6 +824,7 @@ function highlight(src,id){
  if(c.builtin&&c.builtin.length)parts.push(['builtin','\\b(?:'+c.builtin.join('|')+')\\b']);
  parts.push(['fn','\\b[A-Za-z_]\\w*(?=\\s*\\()']);
  parts.push(['type','\\b[A-Z][A-Za-z0-9_]*\\b']);
+ if(c.hex)parts.push(['num','\\b0x[0-9A-Fa-f]+\\b']);
  parts.push(['num','\\b\\d+\\b']);
  const rx=new RegExp(parts.map(p=>'('+p[1]+')').join('|'),'gm');
  let out='',last=0,m;
@@ -679,12 +840,16 @@ function highlight(src,id){
 const codeLines=L=>highlight(L.code,L.id).split('\n').map((h,i)=>
  '<div class="cl"><span class="ln">'+(i+1)+'</span><span class="lc">'+(h||'&nbsp;')+'</span></div>').join('');
 
-/* ═══════════════ LOGOLAR (SVG) ═══════════════ */
+/* ═══════════════ LOGOLAR ═══════════════ */
 function logo(id){
  let inner='';
  const hex=(bg,st)=>'<path d="M24 3 42 13.5v21L24 45 6 34.5v-21Z" fill="'+bg+'" stroke="'+st+'" stroke-width="2.5"/>';
  const txt=(x,y,s,f,fill,extra)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-weight="800" font-size="'+s+'" fill="'+fill+'" '+(extra||'')+'>'+f+'</text>';
  switch(id){
+  case 'machine':inner='<rect x="5" y="5" width="38" height="38" rx="10" fill="#241f45" stroke="#a78bfa" stroke-width="2.5"/>'+txt(24,22,13,'01','#cdc3ff')+txt(24,36,13,'10','#a78bfa','opacity=".8"');break;
+  case 'asm':{let pins='';for(let i=0;i<4;i++){const p=15+i*6;
+   pins+='<path d="M'+p+' 4v6M'+p+' 38v6M4 '+p+'h6M38 '+p+'h6"/>';}
+   inner='<g stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round">'+pins+'</g><rect x="10" y="10" width="28" height="28" rx="5" fill="#0e2233" stroke="#7dcfff" stroke-width="2.5"/>'+txt(24,28,9,'ASM','#bfe9ff');break;}
   case 'c':inner=hex('#1a2a40','#659ad2')+txt(24,31,20,'C','#9cc4ee');break;
   case 'cpp':inner=hex('#12233d','#59a5f5')+txt(24,29.5,14,'C++','#8fc6ff');break;
   case 'csharp':inner=hex('#2c2140','#c178d8')+txt(24,29.5,15,'C#','#e3b8f2');break;
@@ -707,13 +872,13 @@ function logo(id){
 const PIPE={
  compiled:[['src','📄','kaynak'],['build','⚙️','derleyici'],['exe','📦','makine kodu'],['out','🖥️','çıktı']],
  interpreted:[['src','📄','kaynak'],['vm','🔁','yorumlayıcı'],['out','🖥️','çıktı']],
+ assembly:[['src','📄','kaynak'],['build','⚙️','assembler'],['link','🔗','bağlayıcı'],['out','🖥️','çıktı']],
  hybrid:[['src','📄','kaynak'],['build','⚙️','bayt kod'],['vm','☕','sanal makine'],['out','🖥️','çıktı']]
 };
 const pipeline=mode=>'<div class="pipeline">'+PIPE[mode].map((n,i)=>
  (i?'<span class="plink"></span>':'')+'<div class="pnode" data-step="'+n[0]+'"><span class="pn-ic">'+n[1]+'</span><span class="pn-lb">'+n[2]+'</span></div>').join('')+'</div>';
 const IDLE='<div class="term-idle">Çalıştır\'a bas, selamı gör 👋</div>';
 const dots3=sm=>'<span class="dots'+(sm?' sm':'')+'"><i></i><i></i><i></i></span>';
-
 function editorBlock(L,veilTxt){
  const n=L.code.split('\n').length;
  return '<div class="editor"><div class="ed-tab">'+dots3()+'<span class="fname">'+L.file+'</span><span class="lcount'+(n===1?' hot':'')+'">'+n+' satır'+(n===1?' 🔥':'')+'</span></div>'+
@@ -741,13 +906,85 @@ function langSlide(L,idx){
  '</div></div></div></section>';
 }
 
-/* Kapak */
+/* — Makine dili slaytı — */
+function machineCards(){
+ let html='';
+ for(const ch of OUT){
+  const bs=bytesOf(ch),multi=bs.length>1;
+  html+='<div class="bcard'+(multi?' multi':'')+'" title="'+escA(ch===' '?'boşluk (space)':ch)+'">'+
+   '<span class="bc-char">'+(ch===' '?'␣':esc(ch))+'</span>'+
+   '<span class="bc-bins">'+bs.map(b=>'<span class="byte-cell">'+bin8(b)+'</span>').join('')+'</span>'+
+   '<span class="bc-dec">'+bs.join('·')+'</span></div>';
+ }
+ return html;
+}
+const BITS=[128,64,32,16,8,4,2,1];
+function machineSlide(){
+ const tb=bytesOf(OUT).length,nc=[...OUT].length;
+ const rain=()=>{let s='';for(let i=0;i<120;i++){let l='';for(let j=0;j<7;j++)l+=(Math.random()<.5?'0':'1')+' ';s+=l+'\n';}return s+s;};
+ return '<section class="slide slide-machine" role="group" aria-roledescription="slayt" style="--brand:#a78bfa;--brand2:#7dcfff;--glow:#a78bfa1f;--glow2:#a78bfa59;--gx:50%">'+
+ '<pre class="bin-rain" aria-hidden="true">'+rain()+'</pre><pre class="bin-rain r2" aria-hidden="true">'+rain()+'</pre>'+
+ '<span class="ghost">03</span><div class="wrap allow-scroll"><div class="center">'+
+ '<div class="s-head" data-a style="--i:0"><h2>En Dipte: <span class="grad-v">Makine Dili</span> 🧱</h2>'+
+ '<p class="sub">Bilgisayarın ana dili yalnızca iki rakam: <b>0 ve 1</b>. Bu sunum, oyunlar, fotoğraflar — hepsi bayt bayt saklanır. İşte <b>"Merhaba Dünya!"</b>nın gerçek hali:</p></div>'+
+ '<div data-a style="--i:1">'+
+  '<div class="m-strip-head"><span class="lbl">Bellekte <b>15 bayt</b> olarak durur:</span><span class="m-stat">'+nc+' harf · '+tb+' bayt · '+(tb*8)+' bit</span><button id="mReadBtn" class="btn-run">▶ Bilgisayar gibi oku</button></div>'+
+  '<div class="bstrip">'+machineCards()+'</div>'+
+  '<div class="m-decode" id="mDecode"><span class="p">➜</span>'+OUT+'</div>'+
+  '<p class="m-foot">💡 Türkçe <b>ü</b> UTF-8\'de <b>2 bayt</b> tutar — bu yüzden 14 harf = 15 bayt! Boşluk ␣ bile bir bayttır (32). Bilgisayar Türkçeyi de böyle saklar.</p>'+
+ '</div>'+
+ '<div class="m-panels" data-a style="--i:2">'+
+  '<div class="m-panel"><h3>✏️ YAZ → 0-1 OLSUN</h3>'+
+   '<input id="encInput" type="text" maxlength="28" spellcheck="false" autocomplete="off" aria-label="Kendi metnini yaz, ikili koda çevrilsin" value="'+escA(OUT)+'">'+
+   '<div class="enc-presets"><span style="font-size:.72rem;color:var(--faint)">Dene:</span><button class="enc-preset" data-v="'+escA(OUT)+'">Merhaba Dünya!</button><button class="enc-preset" data-v="Antalya">Antalya</button><button class="enc-preset" data-v="🎮">🎮 (emoji!)</button></div>'+
+   '<div class="enc-out allow-scroll" id="encOut" aria-live="polite"></div>'+
+   '<div class="enc-meta"><span id="encStats"></span><span class="enc-legend">baytların üzerine gel, harfi gör 👆</span><button id="encCopy" class="btn-ghost sm">📋 Kopyala</button></div>'+
+  '</div>'+
+  '<div class="m-panel pb"><h3>🎯 BİTLERİ AÇ, HARFİ BUL</h3>'+
+   '<div class="bit-target"><span id="bitTarget"></span><span id="bitStreak">🔥 Seri: 0</span></div>'+
+   '<div class="bit-row">'+BITS.map(v=>'<button class="bit-sw" data-v="'+v+'" aria-pressed="false" aria-label="'+v+' bitini aç kapat"><span class="bit-b">0</span><span class="bit-v">'+v+'</span></button>').join('')+'</div>'+
+   '<div class="bit-sum"><span id="bitSum">= 0</span><span id="bitFlash">✓ Harika! 🎉</span><span class="bit-charbox"><span id="bitChar">∅</span><span class="bit-charlbl">ASCII<br>karşılığı</span></span></div>'+
+   '<div class="bit-btns"><button id="bitReset" class="btn-ghost sm">⌫ Sıfırla</button><button id="bitNew" class="btn-ghost sm">🎲 Yeni Görev</button><span style="font-size:.7rem;color:var(--faint);align-self:center">Bitleri topla, hedef sayıya ulaş!</span></div>'+
+  '</div>'+
+ '</div>'+
+ '</div></div></section>';
+}
+
+/* — Assembly slaytı — */
+function asmSlide(){
+ const rows=ASM_ROWS.map((r,i)=>'<button class="asm-row" data-i="'+i+'" aria-label="Satır '+(i+1)+': açıkla">'+
+  '<span class="ln">'+(i+1)+'</span><span class="lc">'+highlight(r.c,'asm')+'</span>'+
+  '<span class="hx'+(r.h?'':' hx-none')+'">'+(r.h||'—')+'</span></button>').join('');
+ return '<section class="slide slide-lang cat-compiled" role="group" aria-roledescription="slayt" style="--brand:#7dcfff;--brand2:#bfe9ff;--glow:#7dcfff22;--glow2:#7dcfff59;--gx:12%">'+
+ '<span class="ghost">04</span><div class="wrap allow-scroll"><div class="center lang-grid">'+
+ '<aside class="lang-info" data-a style="--i:0">'+
+  '<div class="cat-tag">⚙️ DERLENEN AİLE · SOL TARAF ◀</div>'+
+  '<div class="lang-head">'+logo('asm')+'<div><h2>Assembly</h2><div class="meta">'+ASM.year+' · '+ASM.author+'</div></div></div>'+
+  '<p class="desc">'+ASM.desc+'</p>'+
+  '<div class="uses"><h4>NERELERDE KULLANILIR?</h4><div class="chips">'+ASM.uses.map(u=>'<span class="chip">'+u+'</span>').join('')+'</div></div>'+
+  '<div class="note">💡 <span>'+ASM.note+'</span></div>'+
+  '<div class="ladder"><div class="lad-r"><code>print(…)</code>Yüksek seviye<em>insana yakın</em></div><div class="lad-a">↓ iner</div>'+
+  '<div class="lad-r cur"><code>mov · int</code>Assembly<em>◀ buradasın</em></div><div class="lad-a">↓ iner</div>'+
+  '<div class="lad-r"><code>01001101…</code>Makine dili<em>en dipte</em></div></div>'+
+ '</aside>'+
+ '<div class="lang-stage" data-a style="--i:1">'+
+  pipeline('assembly')+
+  '<div class="editor"><div class="ed-tab">'+dots3()+'<span class="fname">merhaba.asm</span><span class="lcount">12 satır · eşleşik görünüm 🔍</span></div>'+
+   '<div class="ed-body"><div class="code asm-code allow-scroll"><div class="asm-cols"><span></span><span>assembly komutu</span><span>makine kodu (hex)</span></div>'+rows+'</div>'+
+   '<div class="veil"><span class="veil-gear">⚙️</span><span class="veil-txt">BAYTLARA ÇEVRİLİYOR…</span><span class="veil-bar"><i></i></span></div></div></div>'+
+  '<div class="asm-explain">'+ASM_HINT+'</div>'+
+  '<div class="run-row"><button class="btn-run">▶ Çalıştır</button><span class="run-hint"><kbd>Enter</kbd> ile de çalışır</span><span class="mode-chip">assembler + bağlayıcı 🔗</span></div>'+
+  termBlock()+
+ '</div></div></div></section>';
+}
+
+/* — Kapak — */
 const coverSlide=()=>'<section class="slide" role="group" aria-roledescription="slayt"><span class="ghost">01</span><div class="wrap allow-scroll"><div class="center cover-grid">'+
-'<div class="cover-side left" data-a style="--i:4"><div class="cs-card"><div class="cs-tag">◀ DERLENENLER</div><ul><li>C</li><li>C++</li><li>Rust</li><li>Go</li><li>Pascal</li></ul><div class="cs-foot">Kodun tamamı önce makine diline çevrilir, sonra çalışır. ⚙️</div></div></div>'+
+'<div class="cover-side left" data-a style="--i:4"><div class="cs-card"><div class="cs-tag">◀ DERLENENLER</div><ul><li>C</li><li>C++</li><li>Rust</li><li>Go</li><li>Pascal</li></ul><div class="cs-foot">Kodun tamamı önce makine diline çevrilir ⚙️ Assembly de bu aileden!</div></div></div>'+
 '<div class="cover-core">'+
  '<div class="eyebrow" data-a style="--i:0">Bilişim Teknolojileri · Etkileşimli Ders Sunumu</div>'+
  '<h1 data-a style="--i:1"><span class="grad-b">Merhaba,</span> <span class="grad-g">Dünya!</span></h1>'+
- '<p class="lede" data-a style="--i:2">Aynı selamı <b>12 farklı dil</b> nasıl söyler? <b class="lb">Derlenenler solda</b>, <b class="lg">yorumlananlar sağda</b> — hadi farkı birlikte görelim!</p>'+
+ '<p class="lede" data-a style="--i:2">Aynı selamı <b>14 dil</b> nasıl söyler? En dipte <b class="lv">0 ve 1</b>\'ler var! <b class="lb">Derlenenler solda</b>, <b class="lg">yorumlananlar sağda</b> — hadi farkı birlikte görelim!</p>'+
  '<div class="cover-term editor" data-a style="--i:3"><div class="ed-tab">'+dots3()+'<span class="lang-chip" id="coverChip"></span><span class="fname" id="coverFile"></span></div>'+
   '<div class="ed-body"><pre class="code"><span id="coverCode"></span><span class="caret">▌</span></pre></div>'+
   '<div class="cover-out" id="coverOut"><span class="p">➜</span>'+OUT+'</div></div>'+
@@ -756,7 +993,7 @@ const coverSlide=()=>'<section class="slide" role="group" aria-roledescription="
 '<div class="cover-side right" data-a style="--i:4"><div class="cs-card"><div class="cs-tag">YORUMLANANLAR ▶</div><ul><li>Python</li><li>JavaScript</li><li>PHP</li><li>Ruby</li><li>Lua</li></ul><div class="cs-foot">Kod çalışırken satır satır okunur ve çevrilir. 🔁</div></div></div>'+
 '</div></div></section>';
 
-/* Kavram */
+/* — Kavram — */
 const conceptSlide=()=>'<section class="slide" role="group" aria-roledescription="slayt"><span class="ghost">02</span><div class="wrap allow-scroll"><div class="center">'+
 '<div class="s-head" data-a style="--i:0"><h2>Bir Kod Nasıl <span class="grad-b">Çalışır?</span></h2><p class="sub">Bilgisayar sadece <b>makine dilini</b> anlar. Yazdığımız kodu ona iki farklı yol çevirir — sonuç aynı, yol farklı!</p></div>'+
 '<div class="lanes">'+
@@ -781,46 +1018,48 @@ const conceptSlide=()=>'<section class="slide" role="group" aria-roledescription
   '<div class="anl"><span class="em">🗣️</span><span><b>Canlı çevirmen gibi:</b> Yanındaki çevirmen her cümleyi anında çevirir. Beklemeden başlarsın, ama her okumada yeniden çevrilir.</span></div>'+
   '<div class="chips"><span class="chip">🧪 Yaz → anında dene</span><span class="chip">🔍 Satır satır kontrol</span><span class="chip">🐢 Görece daha yavaş</span></div></div>'+
 '</div>'+
-'<p class="concept-note" data-a style="--i:3">Sonuç aynı: ekranda <b>Merhaba Dünya!</b> 🌍 — Yol farklı, selam aynı.</p>'+
+'<p class="concept-note" data-a style="--i:3">Sonuç aynı: ekranda <b>Merhaba Dünya!</b> 🌍 — Peki en dipte ne var? <b class="lv">0 ve 1\'ler!</b> Sıradaki slayt 👉</p>'+
 '</div></div></section>';
 
-/* Harita */
+/* — Harita — */
 const mapSlide=()=>{
- const row=(L,i)=>'<button class="row" data-go="'+(3+i)+'" style="--brand:'+L.color+';--glow2:'+L.color+'59">'+logo(L.id)+
+ const row=(L,gi)=>'<button class="row" data-go="'+gi+'" style="--brand:'+L.color+';--glow2:'+L.color+'59">'+logo(L.id)+
   '<span class="row-name">'+L.name+'<span class="row-year">'+L.year+'</span></span>'+
   '<span class="row-code">'+highlight(L.line,L.id)+'</span><span class="row-arrow">▸</span></button>';
- return '<section class="slide" role="group" aria-roledescription="slayt"><span class="ghost">03</span><div class="wrap allow-scroll"><div class="center">'+
+ return '<section class="slide" role="group" aria-roledescription="slayt"><span class="ghost">05</span><div class="wrap allow-scroll"><div class="center">'+
  '<div class="s-head" data-a style="--i:0"><h2>Dil <span class="grad-g">Haritası</span></h2><p class="sub">Solda derlenenler ⚙️, sağda yorumlananlar 🔁. Bir dile dokun, kodunu birlikte çalıştıralım!</p></div>'+
  '<div class="board">'+
-  '<div class="bcol left" data-a style="--i:1;--ax:-26px"><div class="bcol-h">⚙️ DERLENENLER <span class="side">◀ SOL · 5 DİL</span></div>'+LANGS.slice(0,5).map((L,i)=>row(L,i)).join('')+'</div>'+
-  '<div class="bcol right" data-a style="--i:2;--ax:26px"><div class="bcol-h">🔁 YORUMLANANLAR <span class="side">SAĞ · 5 DİL ▶</span></div>'+LANGS.slice(5,10).map((L,i)=>row(L,i+5)).join('')+'</div>'+
+  '<div class="bcol left" data-a style="--i:1;--ax:-26px"><div class="bcol-h">⚙️ DERLENENLER <span class="side">◀ SOL · 5 DİL</span></div>'+LANGS.slice(0,5).map((L,i)=>row(L,5+i)).join('')+'</div>'+
+  '<div class="bcol right" data-a style="--i:2;--ax:26px"><div class="bcol-h">🔁 YORUMLANANLAR <span class="side">SAĞ · 5 DİL ▶</span></div>'+LANGS.slice(5,10).map((L,i)=>row(L,10+i)).join('')+'</div>'+
  '</div>'+
- '<div class="hybrid-note" data-a style="--i:3">🌓 <span><b>Peki ya Java ve C#?</b> İkisinin arasında: önce bayt koda derlenir, sonra sanal makine yorumlar!</span><button class="btn-ghost" id="hybridGo">İncele ▸</button></div>'+
+ '<div class="map-note fn" data-a style="--i:3">🧱 <span><b>En dipte ne var?</b> Her iki taraf da sonunda 0 ve 1\'e iner!</span><span class="btns"><button class="btn-ghost sm" id="goMachine">Makine Dili ▸</button><button class="btn-ghost sm" id="goAsm">Assembly ▸</button></span></div>'+
+ '<div class="map-note hy" data-a style="--i:4">🌓 <span><b>Peki ya Java ve C#?</b> İkisinin arasında: bayt koda derlenir, sanal makine yorumlar!</span><span class="btns"><button class="btn-ghost sm" id="hybridGo">İncele ▸</button></span></div>'+
  '</div></div></section>';
 };
 
-/* Araftakiler */
+/* — Araftakiler — */
 const hybridSlide=()=>{
  const card=L=>'<div class="hybrid-card" data-lang="'+L.id+'" style="--brand:'+L.color+';--brand2:'+L.color2+';--glow:'+L.color+'22;--glow2:'+L.color+'59">'+
   '<div class="hybrid-head">'+logo(L.id)+'<div><h3>'+L.name+'</h3><div class="meta">'+L.year+' · '+L.author+'</div></div></div>'+
   '<div class="hnote">'+L.hnote+'</div>'+pipeline('hybrid')+editorBlock(L,'BAYT KODA DERLENİYOR…')+
   '<div class="run-row"><button class="btn-run">▶ Çalıştır</button><span class="mode-chip">derleme + yorumlama 🌓</span></div>'+termBlock()+'</div>';
- return '<section class="slide" role="group" aria-roledescription="slayt" style="--glow:#fbbf241f;--gx:50%"><span class="ghost">14</span><div class="wrap allow-scroll"><div class="center">'+
+ return '<section class="slide" role="group" aria-roledescription="slayt" style="--glow:#fbbf241f;--gx:50%"><span class="ghost">16</span><div class="wrap allow-scroll"><div class="center">'+
  '<div class="s-head" data-a style="--i:0"><h2>Araftakiler: <span style="color:var(--amber)">Java &amp; C#</span> 🌓</h2><p class="sub">Bazı diller iki dünyayı birleştirir: önce <b>bayt koda</b> derlenir, sonra <b>sanal makine</b> (JVM / CLR) onu satır satır yorumlar.</p></div>'+
  '<div class="hybrid-grid"><div data-a style="--i:1;--ax:-24px">'+card(byId('java'))+'</div><div data-a style="--i:2;--ax:24px">'+card(byId('csharp'))+'</div></div>'+
  '<p class="hybrid-foot" data-a style="--i:3">"Java derlenen mi, yorumlanan mı?" — <b>İkisi de!</b> Önce javac derler, sonra JVM yorumlar. 🎓</p>'+
  '</div></div></section>';
 };
 
-/* Final */
+/* — Final — */
 const finalSlide=()=>{
  const chip=(L,i)=>'<button class="chorus-chip" data-i="'+i+'" style="--brand:'+L.color+';--glow:'+L.color+'1f;--glow2:'+L.color+'59" aria-label="'+L.name+' selam versin">'+
   '<span class="cc-head">'+logo(L.id)+L.name+'</span><code class="cc-line">'+highlight(L.line,L.id)+'</code></button>';
- return '<section class="slide" role="group" aria-roledescription="slayt" style="--glow:#f472b61f;--gx:50%"><span class="ghost">15</span><div class="wrap allow-scroll"><div class="center final-center">'+
- '<div class="s-head" data-a style="--i:0"><h2>12 Dil, <span class="grad-b">Tek</span> <span class="grad-g">Selam</span></h2><p class="sub">Yol farklı, selam aynı. Önemli olan dil değil; <b>fikrini koda çevirebilmek.</b> 💡</p></div>'+
- '<div id="finalMsg" data-a style="--i:1"><span class="gm">Merhaba Dünya! 🌍</span><small>12 dil · tek selam · sonsuz olasılık</small></div>'+
- '<div id="chorusGrid" data-a style="--i:2">'+LANGS.map(chip).join('')+'</div>'+
+ return '<section class="slide" role="group" aria-roledescription="slayt" style="--glow:#f472b61f;--gx:50%"><span class="ghost">17</span><div class="wrap allow-scroll"><div class="center final-center">'+
+ '<div class="s-head" data-a style="--i:0"><h2>14 Dil, <span class="grad-b">Tek</span> <span class="grad-g">Selam</span></h2><p class="sub">0-1\'den Python\'a: yol farklı, selam aynı. Önemli olan dil değil; <b>fikrini koda çevirebilmek.</b> 💡</p></div>'+
+ '<div id="finalMsg" data-a style="--i:1"><span class="gm">Merhaba Dünya! 🌍</span><small>14 dil · tek selam · sonsuz olasılık</small></div>'+
+ '<div id="chorusGrid" data-a style="--i:2">'+CHORUS.map(chip).join('')+'</div>'+
  '<div class="recap" data-a style="--i:3">'+
+  '<div class="recap-card rc-m"><h5>🧱 TEMEL · EN DİP</h5>Her dil sonunda buraya iner: <b>0-1 Makine Dili</b> ve ona en yakın insan dili <b>Assembly</b>.</div>'+
   '<div class="recap-card rc-b"><h5>⚙️ DERLENEN · SOL</h5>Önce tamamı çevrilir, sonra uçarak çalışır. <b>C · C++ · Rust · Go · Pascal</b></div>'+
   '<div class="recap-card rc-g"><h5>🔁 YORUMLANAN · SAĞ</h5>Çalışırken satır satır okunur, anında denersin. <b>Python · JS · PHP · Ruby · Lua</b></div>'+
   '<div class="recap-card rc-a"><h5>🌓 ARAFTAKİLER</h5>Bayt koda derlenir, sanal makine yorumlar. <b>Java · C#</b></div>'+
@@ -833,6 +1072,8 @@ const finalSlide=()=>{
 const metas=[
  {t:'Kapak',chip:'GİRİŞ',cat:'intro'},
  {t:'Nasıl Çalışır?',chip:'KAVRAM',cat:'intro'},
+ {t:'Makine Dili (0-1)',chip:'TEMEL · MAKİNE',cat:'foundation'},
+ {t:'Assembly',chip:'TEMEL · ASSEMBLY',cat:'foundation'},
  {t:'Dil Haritası',chip:'HARİTA',cat:'map'},
  ...LANGS.slice(0,5).map(L=>({t:L.name,chip:'DERLENEN · '+L.name,cat:'compiled'})),
  ...LANGS.slice(5,10).map(L=>({t:L.name,chip:'YORUMLANAN · '+L.name,cat:'interpreted'})),
@@ -840,15 +1081,14 @@ const metas=[
  {t:'Final',chip:'FİNAL',cat:'final'}
 ];
 const track=$('#track');
-track.innerHTML=coverSlide()+conceptSlide()+mapSlide()+
- LANGS.slice(0,10).map((L,i)=>langSlide(L,i+3)).join('')+hybridSlide()+finalSlide();
+track.innerHTML=coverSlide()+conceptSlide()+machineSlide()+asmSlide()+mapSlide()+
+ LANGS.slice(0,10).map((L,i)=>langSlide(L,i+5)).join('')+hybridSlide()+finalSlide();
 const slides=$$('.slide',track);
 const N=slides.length;
 slides.forEach((s,i)=>s.setAttribute('aria-label',(i+1)+'/'+N+' · '+metas[i].t));
 
-/* Nokta navigasyonu */
-const DOTC={intro:['#44507a','#9db0d6'],map:['#44507a','#e8eefc'],compiled:['#2e6ea6','#38bdf8'],
- interpreted:['#2f7d54','#4ade80'],hybrid:['#8a6d1f','#fbbf24'],final:['#6d4d86','#f472b6']};
+const DOTC={intro:['#44507a','#9db0d6'],map:['#44507a','#e8eefc'],foundation:['#5b4a8a','#a78bfa'],
+ compiled:['#2e6ea6','#38bdf8'],interpreted:['#2f7d54','#4ade80'],hybrid:['#8a6d1f','#fbbf24'],final:['#6d4d86','#f472b6']};
 const dotsNav=$('#dots');
 metas.forEach((m,i)=>{
  if(i>0&&m.cat!==metas[i-1].cat){const g=document.createElement('span');g.className='dot-gap';dotsNav.appendChild(g);}
@@ -859,7 +1099,7 @@ metas.forEach((m,i)=>{
 });
 const dots=$$('.dot',dotsNav);
 
-/* ═══════════════ SES MOTORU ═══════════════ */
+/* ═══════════════ SES ═══════════════ */
 let AC=null,master=null,muted=store.get('mhd-mute')==='1';
 function ensureAudio(){
  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();
@@ -875,15 +1115,16 @@ function tone(f,dur,type,g,delay,slide){
  gn.gain.exponentialRampToValueAtTime(.0001,t+dur);
  o.connect(gn);gn.connect(master);o.start(t);o.stop(t+dur+.06);}catch(e){}
 }
-const NOTES=[523,587,659,784,880,1046,1175,1318,1568,1760,2093,2349];
+const NOTES=[523,587,659,784,880,1046,1175,1318,1568,1760,2093,2349,2637,2960];
 const SFX={
  nav(){tone(220,.16,'sine',.05,0,340);tone(440,.12,'triangle',.035,.04,220)},
  tick(){tone(1700+Math.random()*300,.02,'square',.022)},
+ bit(){tone(980+Math.random()*120,.05,'square',.04)},
  line(){tone(620+Math.random()*60,.045,'sine',.05)},
  build(){tone(140,.09,'triangle',.08,0,-40)},
  ok(){tone(784,.1,'sine',.09);tone(1046,.16,'sine',.08,.08)},
  hello(){tone(659,.12,'triangle',.11);tone(880,.16,'triangle',.1,.09);tone(1318,.26,'sine',.09,.18)},
- note(i){tone(NOTES[i%12],.22,'triangle',.1);tone(NOTES[i%12]*2,.12,'sine',.03,.02)},
+ note(i){tone(NOTES[i%NOTES.length],.22,'triangle',.1);tone(NOTES[i%NOTES.length]*2,.12,'sine',.03,.02)},
  chord(){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.6,'triangle',.08,i*.05))}
 };
 document.addEventListener('pointerdown',ensureAudio,{capture:true});
@@ -924,13 +1165,20 @@ function makeRig(root,L,slideIdx){
  const rig={root,lang:L,mode:L.cat,state:'idle',token:null,
   editor:$('.editor',root),term:$('.term-lines',root),termScroll:$('.term-body',root),
   btn:$('.btn-run',root),lines:$$('.code .cl',root),
-  nodes:$$('.pnode',root),links:$$('.plink',root)};
+  nodes:$$('.pnode',root),links:$$('.plink',root),
+  asmRows:$$('.asm-row',root),explain:$('.asm-explain',root)};
+ rig.hexRows=rig.asmRows.filter(r=>{const h=$('.hx',r);return h&&!h.classList.contains('hx-none');});
+ rig.asmRows.forEach((r,i)=>r.addEventListener('click',()=>{
+  ensureAudio();SFX.line();
+  rig.asmRows.forEach(x=>x.classList.remove('sel'));r.classList.add('sel');
+  if(rig.explain)rig.explain.textContent=ASM_ROWS[i].e;}));
  rig.btn.addEventListener('click',()=>{ensureAudio();run(rig);});
  (rigs[slideIdx]=rigs[slideIdx]||[]).push(rig);
  return rig;
 }
-LANGS.slice(0,10).forEach((L,i)=>makeRig(slides[i+3],L,i+3));
-$$('.hybrid-card',slides[13]).forEach(c=>makeRig(c,byId(c.dataset.lang),13));
+makeRig(slides[3],ASM,3);
+LANGS.slice(0,10).forEach((L,i)=>makeRig(slides[i+5],L,i+5));
+$$('.hybrid-card',slides[15]).forEach(c=>makeRig(c,byId(c.dataset.lang),15));
 
 function lit(rig,step){
  const order=PIPE[rig.mode].map(n=>n[0]);const k=order.indexOf(step);
@@ -944,6 +1192,8 @@ function resetRig(rig){
  rig.editor.classList.remove('compiling');
  rig.term.innerHTML=IDLE;
  rig.lines.forEach(l=>l.classList.remove('reading','read'));
+ rig.asmRows.forEach(r=>r.classList.remove('gen','sel'));
+ if(rig.explain)rig.explain.textContent=ASM_HINT;
  rig.nodes.forEach(n=>n.classList.remove('lit','pulse'));
  rig.links.forEach(l=>l.classList.remove('flow'));
 }
@@ -985,6 +1235,31 @@ async function run(rig){
    }
    inf.remove();lit(rig,'out');await wait(200);if(!alive())return;
    hello();
+  }else if(rig.mode==='assembly'){
+   if(!await typeCmd('nasm -f elf32 merhaba.asm'))return;
+   lit(rig,'build');rig.editor.classList.add('compiling');
+   const inf=say('t-info','<span class="spin"></span>Assembler her komutu bayta çeviriyor…');
+   let n=0;
+   for(const r of rig.hexRows){
+    if(!alive())return;
+    r.classList.add('gen');
+    if(rig.explain)rig.explain.textContent=ASM_ROWS[+r.dataset.i].e;
+    if(n++%2===0)SFX.build();else SFX.tick();
+    await wait(160);
+   }
+   if(!alive())return;
+   rig.editor.classList.remove('compiling');inf.remove();
+   say('t-ok','✓ merhaba.o hazır (nesne kodu — saf baytlar!)');SFX.ok();
+   if(rig.explain)rig.explain.textContent='✓ Çeviri tamam: her komut artık makine kodu!';
+   lit(rig,'link');await wait(300);if(!alive())return;
+   if(!await typeCmd('ld -m elf_i386 merhaba.o -o merhaba'))return;
+   const inf2=say('t-info','<span class="spin"></span>Bağlayıcı (linker) programı paketliyor…');
+   await wait(650);if(!alive())return;
+   inf2.remove();say('t-ok','✓ ./merhaba hazır — çalıştırılabilir!');
+   lit(rig,'out');await wait(260);if(!alive())return;
+   if(!await typeCmd('./merhaba'))return;
+   await wait(220);if(!alive())return;
+   hello();
   }else{
    if(!await typeCmd(L.buildCmd))return;
    lit(rig,'build');rig.editor.classList.add('compiling');
@@ -999,7 +1274,7 @@ async function run(rig){
     if(!await typeCmd(L.runCmd))return;
     lit(rig,'out');await wait(240);if(!alive())return;
     hello();
-   }else{ /* hybrid: bayt kod → sanal makine satır satır yorumlar */
+   }else{
     lit(rig,'vm');await wait(280);if(!alive())return;
     if(!await typeCmd(L.runCmd))return;
     const inf2=say('t-info','<span class="spin"></span>Sanal makine bayt kodu yorumluyor…');
@@ -1016,8 +1291,108 @@ async function run(rig){
  }catch(e){console.error(e);resetRig(rig);}
 }
 
+/* ═══════════════ MAKİNE SLAYTI ETKİLEŞİMİ ═══════════════ */
+const mBtn=$('#mReadBtn'),mDecode=$('#mDecode'),byteEls=$$('.byte-cell');
+let mToken=null,mState='idle';
+function resetMachineRead(){
+ if(mToken)mToken.c=true;
+ mState='idle';mBtn.disabled=false;mBtn.textContent='▶ Bilgisayar gibi oku';
+ byteEls.forEach(b=>b.classList.remove('lit'));
+ mDecode.classList.remove('show');
+}
+async function readMachine(){
+ if(mState==='running')return;
+ resetMachineRead();
+ const tk={c:false};mToken=tk;mState='running';
+ mBtn.disabled=true;mBtn.textContent='⏳ Okunuyor…';
+ for(let i=0;i<byteEls.length;i++){
+  if(tk.c)return;
+  byteEls[i].classList.add('lit');
+  if(i%2===0)SFX.tick();
+  await wait(95);
+ }
+ if(tk.c)return;
+ mDecode.classList.add('show');SFX.hello();
+ burstAt(mDecode,['#a78bfa','#7dcfff','#ffffff'],90);
+ mState='done';mBtn.disabled=false;mBtn.textContent='↺ Tekrar Oku';
+}
+mBtn.addEventListener('click',()=>{ensureAudio();readMachine();});
+
+/* Canlı kodlayıcı */
+const encInput=$('#encInput'),encOut=$('#encOut'),encStats=$('#encStats');
+let encBinary='';
+function renderEnc(){
+ const s=encInput.value;
+ if(!s){encOut.innerHTML='<span class="enc-empty">Buraya yaz, 0 ve 1 olsun ✨</span>';
+  encStats.textContent='0 harf · 0 bayt · 0 bit';encBinary='';return;}
+ let html='',all=[];
+ for(const ch of [...s]){
+  const bs=bytesOf(ch);all.push(...bs);
+  html+='<span class="enc-g'+(bs.length>1?' multi':'')+'" title="'+escA(ch)+' = '+bs.join(' · ')+'">'+
+   bs.map(b=>'<span class="enc-b">'+bin8(b)+'</span>').join('')+'</span>';
+ }
+ encOut.innerHTML=html;
+ encBinary=all.map(bin8).join(' ');
+ encStats.textContent=[...s].length+' harf · '+all.length+' bayt · '+(all.length*8)+' bit';
+}
+encInput.addEventListener('input',()=>{renderEnc();SFX.tick();});
+$$('.enc-preset').forEach(p=>p.addEventListener('click',()=>{
+ ensureAudio();encInput.value=p.dataset.v;renderEnc();SFX.line();}));
+function copyText(t){
+ if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);
+ return new Promise((res,rej)=>{try{const ta=document.createElement('textarea');ta.value=t;
+  ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();
+  const ok=document.execCommand('copy');ta.remove();ok?res():rej(new Error('copy'));}catch(e){rej(e);}});
+}
+$('#encCopy').addEventListener('click',()=>{
+ ensureAudio();
+ if(!encBinary){toast('Önce bir şeyler yaz ✏️');return;}
+ copyText(encBinary).then(()=>{toast('0-1\'ler kopyalandı 📋');SFX.ok();})
+ .catch(()=>toast('Kopyalanamadı — elle seçebilirsin 😕'));
+});
+renderEnc();
+
+/* Bit oyunu */
+const bitSw=$$('.bit-sw'),bitSum=$('#bitSum'),bitChar=$('#bitChar'),
+      bitTarget=$('#bitTarget'),bitStreak=$('#bitStreak'),bitFlash=$('#bitFlash');
+const POOL='ABCEGHKMNPRSTUZ0123456789';
+let bits=[0,0,0,0,0,0,0,0],target={ch:'M',code:77},streak=0,justSolved=false,solveT=0;
+function setTarget(ch){
+ target={ch,code:ch.charCodeAt(0)};
+ bitTarget.innerHTML='🎯 Hedef: <b>'+ch+'</b> · '+target.code;
+ bitFlash.classList.remove('show');
+}
+function pickTarget(){
+ let ch;do{ch=POOL[Math.floor(Math.random()*POOL.length)];}while(ch===target.ch);
+ setTarget(ch);
+}
+function updateBits(){
+ let sum=0;
+ bitSw.forEach((sw,i)=>{sum+=bits[i]*BITS[i];
+  sw.classList.toggle('on',!!bits[i]);
+  sw.setAttribute('aria-pressed',String(!!bits[i]));
+  $('.bit-b',sw).textContent=bits[i];});
+ bitSum.textContent='= '+sum;
+ const printable=sum>=33&&sum<=126;
+ bitChar.textContent=sum===32?'␣':printable?String.fromCharCode(sum):'∅';
+ bitChar.classList.toggle('nochar',!(printable||sum===32));
+ if(sum===target.code&&!justSolved){
+  justSolved=true;streak++;
+  bitStreak.textContent='🔥 Seri: '+streak;
+  bitFlash.classList.add('show');
+  SFX.ok();burstAt(bitChar,['#7dcfff','#a78bfa','#ffffff'],60);
+  clearTimeout(solveT);
+  solveT=setTimeout(()=>{justSolved=false;bits=[0,0,0,0,0,0,0,0];pickTarget();updateBits();},1300);
+ }
+}
+bitSw.forEach((sw,i)=>sw.addEventListener('click',()=>{
+ ensureAudio();bits[i]=bits[i]?0:1;SFX.bit();updateBits();}));
+$('#bitReset').addEventListener('click',()=>{ensureAudio();bits=[0,0,0,0,0,0,0,0];SFX.line();updateBits();});
+$('#bitNew').addEventListener('click',()=>{ensureAudio();clearTimeout(solveT);justSolved=false;pickTarget();SFX.line();});
+setTarget('M');updateBits();
+
 /* ═══════════════ KAPAK YAZI MAKİNESİ ═══════════════ */
-const coverOrder=['python','c','js','cpp','go','ruby','rust','php','pascal','lua','java','csharp'].map(byId);
+const coverOrder=['python','machine','c','asm','js','cpp','go','ruby','rust','php','pascal','lua','java','csharp'].map(byId);
 const coverTerm=$('.cover-term'),coverCode=$('#coverCode'),coverChip=$('#coverChip'),
       coverFile=$('#coverFile'),coverOut=$('#coverOut');
 const cv={i:0,pos:0,t:0,phase:'type'};
@@ -1059,21 +1434,21 @@ $('#deck').addEventListener('pointermove',e=>{
   csCards[1].style.transform='rotate(2.5deg) translate('+(px*-16)+'px,'+(py*11)+'px)';});
 });
 
-/* ═══════════════ FİNAL KOROSU ═══════════════ */
+/* ═══════════════ FİNAL KOROSU (14 dil) ═══════════════ */
 const chips=$$('.chorus-chip'),finalMsg=$('#finalMsg'),chorusBtn=$('#chorusBtn');
-const chipCode=chips.map((c,i)=>$('.cc-line',c).innerHTML);
+const chipCode=chips.map(c=>$('.cc-line',c).innerHTML);
 let chorusToken=null,chorusRunning=false,chorusDone=false,saidCount=0;
 function sayChip(i){
  const c=chips[i];if(c.classList.contains('said'))return;
  c.classList.add('said');
  $('.cc-line',c).innerHTML='<span class="cc-out">'+OUT+'</span>';
- const L=LANGS[i];SFX.note(i);burstAt(c,[L.color,L.color2,'#ffffff'],14);
- if(++saidCount===LANGS.length)finale();
+ const L=CHORUS[i];SFX.note(i);burstAt(c,[L.color,L.color2,'#ffffff'],14);
+ if(++saidCount===CHORUS.length)finale();
 }
 function finale(){
  if(chorusDone)return;chorusDone=true;
  finalMsg.classList.add('show');SFX.chord();
- burstAt(finalMsg,['#38bdf8','#4ade80','#fbbf24','#f472b6','#ffffff'],160);
+ burstAt(finalMsg,['#a78bfa','#38bdf8','#4ade80','#fbbf24','#f472b6','#ffffff'],160);
  chorusBtn.disabled=false;chorusBtn.textContent='↺ Tekrar Selamlat';
 }
 function resetChorus(){
@@ -1103,8 +1478,8 @@ $('#restartBtn').addEventListener('click',()=>go(0));
 let cur=-1,leaveT=0;
 const counter=$('#counter'),sectionChip=$('#sectionChip'),prog=$('#progress i'),
       prevBtn=$('#prevBtn'),nextBtn=$('#nextBtn');
-const AUR={intro:['#1d4ed8','#059669'],map:['#1d4ed8','#059669'],compiled:['#1e40af','#0284c7'],
- interpreted:['#15803d','#65a30d'],hybrid:['#b45309','#7c3aed'],final:['#be185d','#059669']};
+const AUR={intro:['#1d4ed8','#059669'],map:['#1d4ed8','#059669'],foundation:['#6d28d9','#1d4ed8'],
+ compiled:['#1e40af','#0284c7'],interpreted:['#15803d','#65a30d'],hybrid:['#b45309','#7c3aed'],final:['#be185d','#059669']};
 function go(i,opt){
  i=Math.max(0,Math.min(N-1,i));
  if(i===cur)return;
@@ -1112,7 +1487,8 @@ function go(i,opt){
  const old=cur;cur=i;
  if(old>=0){
   (rigs[old]||[]).forEach(cancelRig);
-  if(old===14&&chorusToken)chorusToken.c=true;
+  if(old===2&&mToken){mToken.c=true;mState='idle';}
+  if(old===16&&chorusToken)chorusToken.c=true;
  }
  slides.forEach(s=>s.classList.remove('is-leaving'));
  if(old>=0&&old!==i){
@@ -1130,8 +1506,9 @@ function go(i,opt){
   try{s.inert=!act;}catch(e){}
  });
  (rigs[i]||[]).forEach(resetRig);
- if(i===14){resetChorus();const tk={c:false};chorusToken=tk;
-  setTimeout(()=>{if(!tk.c&&cur===14)startChorus();},700);}
+ if(i===2)resetMachineRead();
+ if(i===16){resetChorus();const tk={c:false};chorusToken=tk;
+  setTimeout(()=>{if(!tk.c&&cur===16)startChorus();},700);}
  const m=metas[i];
  document.body.dataset.cat=m.cat;
  const a=AUR[m.cat];document.body.style.setProperty('--g1',a[0]);document.body.style.setProperty('--g2',a[1]);
@@ -1147,13 +1524,16 @@ prevBtn.addEventListener('click',()=>go(cur-1));
 nextBtn.addEventListener('click',()=>go(cur+1));
 $('#homeBtn').addEventListener('click',()=>go(0));
 $('#startBtn').addEventListener('click',()=>{ensureAudio();go(1);});
-$('#hybridGo').addEventListener('click',()=>go(13));
+$('#hybridGo').addEventListener('click',()=>go(15));
+$('#goMachine').addEventListener('click',()=>go(2));
+$('#goAsm').addEventListener('click',()=>go(3));
 $$('.row').forEach(r=>r.addEventListener('click',()=>go(+r.dataset.go)));
 
 /* Klavye */
 let lastKeyNav=0;
 addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.target&&e.target.tagName==='INPUT')return; /* yazarken kısayollar karışmasın */
  const k=e.key,onBtn=e.target&&e.target.closest&&e.target.closest('button');
  const navKeys=['ArrowRight','ArrowDown','PageDown',' ','ArrowLeft','ArrowUp','PageUp','Home','End'];
  if(navKeys.includes(k)&&!(k===' '&&onBtn))e.preventDefault();
@@ -1171,7 +1551,8 @@ addEventListener('keydown',e=>{
   case 'r':case 'R':case 'Enter':
    if(e.repeat)break;
    if(rigs[cur]&&rigs[cur].length)rigs[cur].forEach((r,j)=>setTimeout(()=>run(r),j*450));
-   else if(cur===14){if(!chorusRunning){resetChorus();startChorus();}}
+   else if(cur===2)readMachine();
+   else if(cur===16){if(!chorusRunning){resetChorus();startChorus();}}
    else go(cur+1);
    break;
  }
@@ -1191,7 +1572,7 @@ function scrollableUnder(t){
 addEventListener('wheel',e=>{
  const sc=scrollableUnder(e.target);
  if(sc){
-  if(sc.scrollHeight>sc.clientHeight+2)return; /* dikey kaydırma doğal */
+  if(sc.scrollHeight>sc.clientHeight+2)return;
   if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){sc.scrollLeft+=e.deltaY;e.preventDefault();}
   return;
  }
@@ -1206,17 +1587,17 @@ addEventListener('wheel',e=>{
  if(Math.abs(wAcc)>140){go(cur+(wAcc>0?1:-1));wAcc=0;wLock=now+950;}
 },{passive:false});
 
-/* Dokunmatik kaydırma */
-let tX=0,tY=0,tT=0,tPre=false;
+/* Dokunmatik */
+let tX=0,tY=0,tT=0,tHS=false;
 const deck=$('#deck');
 deck.addEventListener('touchstart',e=>{
  if(e.touches.length!==1)return;
  const t=e.touches[0];tX=t.clientX;tY=t.clientY;tT=Date.now();
- const pre=e.target.closest&&e.target.closest('pre.allow-scroll');
- tPre=!!(pre&&pre.scrollWidth>pre.clientWidth+2);
+ const hs=e.target.closest&&e.target.closest('.allow-scroll');
+ tHS=!!(hs&&hs.scrollWidth>hs.clientWidth+2);
 },{passive:true});
 deck.addEventListener('touchend',e=>{
- if(tPre)return;
+ if(tHS)return;
  const t=e.changedTouches[0],dx=t.clientX-tX,dy=t.clientY-tY;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-tT<800)
   go(cur+(dx<0?1:-1));
