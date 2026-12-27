@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abdulaziz BEYAZ</title>
+  <title>Abdulaziz BEYAZ - Bilişim Teknolojileri Öğretmeni</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -14,26 +14,54 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 24px 12px;
     }
-    .card { text-align: center; }
-    .avatar {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #e2e8f0;
-      margin-bottom: 16px;
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 40px 32px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
     }
-    h1 { font-size: 26px; margin-bottom: 6px; }
-    .school { font-size: 15px; color: #64748b; }
+    .avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid #e2e8f0; margin-bottom: 14px; }
+    h1 { font-size: 24px; margin-bottom: 4px; }
+    .role { font-size: 15px; color: #2563eb; font-weight: 600; margin-bottom: 2px; }
+    .school { font-size: 13.5px; color: #64748b; margin-bottom: 18px; }
+    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; }
+    .tag { font-size: 12.5px; font-weight: 500; color: #334155; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: 5px 11px; }
+    .btn { display: inline-block; padding: 9px 18px; font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 8px; background: #2563eb; color: #fff; margin-bottom: 18px; }
+    .btn:hover { background: #1d4ed8; }
+    .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: 13.5px; }
+    .links a { color: #475569; text-decoration: none; font-weight: 500; }
+    .links a:hover { color: #2563eb; }
   </style>
 </head>
 <body>
   <div class="card">
     <img src="https://avatars.githubusercontent.com/u/48836900?v=4" alt="Abdulaziz BEYAZ" class="avatar" />
     <h1>Abdulaziz BEYAZ</h1>
-    <p class="school">Hacettepe Üniversitesi · BÖTE</p>
+    <div class="role">Bilişim Teknolojileri Öğretmeni</div>
+    <div class="school">Hacettepe Üniversitesi · BÖTE</div>
+
+    <div class="tags">
+      <span class="tag">🤖 Robotik Kodlama</span>
+      <span class="tag">🧱 LEGO Education</span>
+      <span class="tag">🐱 Scratch</span>
+      <span class="tag">⚡ Arduino</span>
+      <span class="tag">📟 micro:bit</span>
+      <span class="tag">🔬 STEM</span>
+    </div>
+
+    <a href="/game" class="btn">🚀 Kodlama Oyunu</a>
+
+    <div class="links">
+      <a href="https://github.com/azovayt" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/azovayt/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.artstation.com/azovayt" target="_blank" rel="noopener">ArtStation</a>
+      <a href="mailto:azizbeyazz@gmail.com">E-posta</a>
+    </div>
   </div>
 </body>
 </html>
