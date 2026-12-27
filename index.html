@@ -3,63 +3,193 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abdulaziz BEYAZ - Bilişim Teknolojileri Öğretmeni</title>
+  <title>Abdulaziz BEYAZ — Bilişim Teknolojileri Öğretmeni</title>
+  <meta name="description" content="Abdulaziz BEYAZ — Bilişim Teknolojileri Öğretmeni. Robotik kodlama, LEGO Education, Scratch ve Arduino atölyeleri." />
+  <meta name="theme-color" content="#f4f7fb" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
   <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0;
+      --blue: #2563eb;   --blue-ink: #1d4ed8;   --blue-tint: #eff6ff;   --blue-line: #bfdbfe;
+      --red: #dc2626;    --red-ink: #b91c1c;    --red-tint: #fef2f2;    --red-line: #fecaca;
+      --orange: #ea580c; --orange-ink: #c2410c; --orange-tint: #fff7ed; --orange-line: #fed7aa;
+      --teal: #0d9488;   --teal-ink: #0f766e;   --teal-tint: #f0fdfa;   --teal-line: #99f6e4;
+      --green: #16a34a;  --green-ink: #15803d;  --green-tint: #f0fdf4;  --green-line: #bbf7d0;
+      --violet: #7c3aed; --violet-ink: #6d28d9; --violet-tint: #f5f3ff; --violet-line: #ddd6fe;
+      --amber: #f59e0b;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scrollbar-color: #b6c6e3 #eef2f7; scrollbar-width: thin; }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #eef2f7; }
+    ::-webkit-scrollbar-thumb { background: #b6c6e3; border-radius: 8px; border: 2px solid #eef2f7; }
+    ::-webkit-scrollbar-thumb:hover { background: #8fb0e8; }
+    ::selection { background: var(--blue); color: #fff; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(15, 23, 42, .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, .04) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: var(--ink);
       min-height: 100vh;
+      min-height: 100svh;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 12px;
+      padding: 24px 14px;
+      overflow-x: hidden;
     }
+
+    /* Ortam: yumuşak ışıklar + süzülen kod sembolleri */
+    .bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .glow { position: absolute; width: 420px; height: 420px; border-radius: 50%; filter: blur(80px); }
+    .glow-a { background: #93c5fd; opacity: .38; top: -140px; left: -120px; animation: drift 26s ease-in-out infinite alternate; }
+    .glow-b { background: #fcd34d; opacity: .30; bottom: -160px; right: -130px; animation: drift 32s ease-in-out infinite alternate-reverse; }
+    @keyframes drift { to { transform: translate(60px, 40px); } }
+    .sym {
+      position: absolute; font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-weight: 700; color: #1e3a8a; opacity: .07; user-select: none;
+      animation: float 12s ease-in-out infinite alternate;
+    }
+    .s1 { top: 12%; left: 8%;  font-size: 30px; animation-duration: 11s; }
+    .s2 { top: 20%; right: 9%; font-size: 24px; animation-duration: 14s; animation-delay: -4s; }
+    .s3 { bottom: 16%; left: 11%; font-size: 26px; animation-duration: 13s; animation-delay: -7s; }
+    .s4 { bottom: 11%; right: 13%; font-size: 32px; animation-duration: 16s; animation-delay: -2s; }
+    .s5 { top: 56%; left: 4%;  font-size: 20px; animation-duration: 10s; animation-delay: -5s; }
+    .s6 { top: 60%; right: 5%; font-size: 22px; animation-duration: 15s; animation-delay: -9s; }
+    @keyframes float { to { transform: translateY(-16px) rotate(4deg); } }
+
+    /* Profil kartı */
     .card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 40px 32px;
-      max-width: 420px;
-      width: 100%;
-      text-align: center;
+      position: relative; z-index: 1; margin: auto;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 42px 34px 30px; max-width: 460px; width: 100%; text-align: center;
+      box-shadow: 0 24px 50px -22px rgba(15, 23, 42, .20), 0 2px 8px rgba(15, 23, 42, .05);
+      overflow: hidden;
+      animation: pop .55s cubic-bezier(.22, 1, .36, 1) both;
     }
-    .avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid #e2e8f0; margin-bottom: 14px; }
-    h1 { font-size: 24px; margin-bottom: 4px; }
-    .role { font-size: 15px; color: #2563eb; font-weight: 600; margin-bottom: 2px; }
-    .school { font-size: 13.5px; color: #64748b; margin-bottom: 18px; }
-    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 20px; }
-    .tag { font-size: 12.5px; font-weight: 500; color: #334155; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: 5px 11px; }
-    .btn { display: inline-block; padding: 9px 18px; font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 8px; background: #2563eb; color: #fff; margin-bottom: 18px; }
-    .btn:hover { background: #1d4ed8; }
-    .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: 13.5px; }
-    .links a { color: #475569; text-decoration: none; font-weight: 500; }
-    .links a:hover { color: #2563eb; }
+    .card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--amber), var(--green), var(--blue));
+    }
+    @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+    .card > * { animation: rise .6s cubic-bezier(.22, 1, .36, 1) both; }
+    .card > :nth-child(1) { animation-delay: .08s; }
+    .card > :nth-child(2) { animation-delay: .14s; }
+    .card > :nth-child(3) { animation-delay: .20s; }
+    .card > :nth-child(4) { animation-delay: .26s; }
+    .card > :nth-child(5) { animation-delay: .32s; }
+    .card > :nth-child(6) { animation-delay: .40s; }
+    .card > :nth-child(7) { animation-delay: .48s; }
+
+    .avatar {
+      width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+      border: 3px solid #fff; margin-bottom: 14px;
+      box-shadow: 0 0 0 3px var(--blue-line), 0 10px 22px -10px rgba(37, 99, 235, .40);
+    }
+    h1 { font-size: 25px; letter-spacing: -.02em; margin-bottom: 4px; }
+    .role { font-size: 15px; font-weight: 650; color: var(--blue-ink); margin-bottom: 3px; }
+    .school { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+
+    /* Uğraş alanı etiketleri — her araç ayrı, kategoriye göre renkli */
+    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 22px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px; border: 1px solid;
+      font-size: 12.5px; font-weight: 600; line-height: 1.35;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .tag:hover { transform: translateY(-2px); box-shadow: 0 8px 16px -10px color-mix(in srgb, currentColor 55%, transparent); }
+    .tag .ico { font-size: 14px; line-height: 1; }
+    .tag-blue   { color: var(--blue-ink);   background: var(--blue-tint);   border-color: var(--blue-line); }
+    .tag-red    { color: var(--red-ink);    background: var(--red-tint);    border-color: var(--red-line); }
+    .tag-orange { color: var(--orange-ink); background: var(--orange-tint); border-color: var(--orange-line); }
+    .tag-teal   { color: var(--teal-ink);   background: var(--teal-tint);   border-color: var(--teal-line); }
+    .tag-green  { color: var(--green-ink);  background: var(--green-tint);  border-color: var(--green-line); }
+    .tag-violet { color: var(--violet-ink); background: var(--violet-tint); border-color: var(--violet-line); }
+
+    .cta { margin-bottom: 20px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-ink));
+      color: #fff; font-size: 14.5px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 12px 24px -12px rgba(37, 99, 235, .60);
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 16px 28px -12px rgba(37, 99, 235, .65); }
+    .btn:active { transform: translateY(0) scale(.98); }
+
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .links a {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px; border: 1px solid transparent;
+      font-size: 13px; font-weight: 600; color: #475569; text-decoration: none;
+      transition: color .18s, background .18s, border-color .18s;
+    }
+    .links a:hover { color: var(--blue-ink); background: var(--blue-tint); border-color: var(--blue-line); }
+    .btn:focus-visible, .links a:focus-visible { outline: 3px solid var(--blue-line); outline-offset: 2px; }
+
+    @media (max-width: 520px) {
+      .card { padding: 32px 20px 24px; }
+      .avatar { width: 96px; height: 96px; }
+      h1 { font-size: 22px; }
+      .tag { font-size: 12px; padding: 5px 10px; }
+      .sym { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <img src="https://avatars.githubusercontent.com/u/48836900?v=4" alt="Abdulaziz BEYAZ" class="avatar" />
+  <div class="bg" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+    <span class="sym s1">{ }</span>
+    <span class="sym s2">&lt;/&gt;</span>
+    <span class="sym s3">01</span>
+    <span class="sym s4">&#9650;</span>
+    <span class="sym s5">fn()</span>
+    <span class="sym s6">&#9679;</span>
+  </div>
+
+  <main class="card">
+    <img
+      src="https://avatars.githubusercontent.com/u/48836900?v=4"
+      alt="Abdulaziz BEYAZ" class="avatar" width="112" height="112" decoding="async"
+      onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20120%20120%22%3E%3Crect%20width=%22120%22%20height=%22120%22%20rx=%2260%22%20fill=%22%232563eb%22/%3E%3Ctext%20x=%2260%22%20y=%2276%22%20font-family=%22system-ui%22%20font-size=%2246%22%20font-weight=%22700%22%20fill=%22white%22%20text-anchor=%22middle%22%3EAB%3C/text%3E%3C/svg%3E'" />
     <h1>Abdulaziz BEYAZ</h1>
-    <div class="role">Bilişim Teknolojileri Öğretmeni</div>
-    <div class="school">Hacettepe Üniversitesi Eğitim Fakültesi · Bilgisayar ve Öğretim Teknolojileri Öğretmenliği</div>
+    <p class="role">Bilişim Teknolojileri Öğretmeni</p>
+    <p class="school">&#127891; Hacettepe Üniversitesi · BÖTE</p>
 
     <div class="tags">
-      <span class="tag">🤖 Robotik Kodlama</span>
-      <span class="tag">🧱 LEGO Education</span>
-      <span class="tag">🐱 Scratch/ScratchJr/mBlock/PictoBlox</span>
-      <span class="tag">⚡ Arduino/micro:bit/MEB-KİT/mBot</span>
-      <span class="tag">🔬 STEM/Eğitsel Oyunlaştırma</span>
+      <span class="tag tag-blue"><span class="ico">&#129302;</span>Robotik Kodlama</span>
+      <span class="tag tag-red"><span class="ico">&#129521;</span>LEGO Education</span>
+      <span class="tag tag-orange"><span class="ico">&#128049;</span>Scratch</span>
+      <span class="tag tag-orange"><span class="ico">&#128035;</span>ScratchJr</span>
+      <span class="tag tag-orange"><span class="ico">&#128060;</span>mBlock</span>
+      <span class="tag tag-orange"><span class="ico">&#129504;</span>PictoBlox</span>
+      <span class="tag tag-teal"><span class="ico">&#9889;</span>Arduino</span>
+      <span class="tag tag-teal"><span class="ico">&#128223;</span>micro:bit</span>
+      <span class="tag tag-teal"><span class="ico">&#127979;</span>MEB-KİT</span>
+      <span class="tag tag-teal"><span class="ico">&#128663;</span>mBot</span>
+      <span class="tag tag-green"><span class="ico">&#128300;</span>STEM</span>
+      <span class="tag tag-violet"><span class="ico">&#127918;</span>Eğitsel Oyunlaştırma</span>
     </div>
 
-    <a href="/game" class="btn">🚀 Kodlama Oyunu</a>
-
-    <div class="links">
-      <a href="https://github.com/abdulazizbeyaz" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/azovayt/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.artstation.com/azovayt" target="_blank" rel="noopener">ArtStation</a>
+    <div class="cta">
+      <a href="/game" class="btn">&#128640; Kodlama Oyunu</a>
     </div>
-  </div>
+
+    <nav class="links">
+      <a href="https://github.com/azovayt" target="_blank" rel="noopener"><span class="ico">&#128025;</span>GitHub</a>
+      <a href="https://www.linkedin.com/in/azovayt/" target="_blank" rel="noopener"><span class="ico">&#128188;</span>LinkedIn</a>
+      <a href="https://www.artstation.com/azovayt" target="_blank" rel="noopener"><span class="ico">&#127912;</span>ArtStation</a>
+      <a href="mailto:azizbeyazz@gmail.com"><span class="ico">&#9993;&#65039;</span>E-posta</a>
+    </nav>
+  </main>
 </body>
 </html>
