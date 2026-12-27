@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="description" content="Python print() ders kağıdı: tırnaklar, virgül ve artı, sayı ve metin, sep ve end — değiştirilebilir, çalıştırılabilir canlı örnekler.">
+<title>print() · Python Ders Kağıdı</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%233776ab'/%3E%3Ctext x='24' y='33' font-size='22' text-anchor='middle'%3E%F0%9F%90%8D%3C/text%3E%3C/svg%3E">
+<!--
+  ══════════════════════════════════════════════════════════════
+  print() — PYTHON DERS KAĞIDI
+  · Tüm örnekler düzenlenebilir: kodun üstüne yaz, ▶ Çalıştır.
+  · Gerçek çalışan mini Python yorumlayıcısı (print, tırnaklar,
+    virgül/artı, sayı/metin, * tekrar, sep/end, gerçek hata mesajları).
+  · Ctrl+Enter çalıştırır · Tab 4 boşluk · Esc editörden çıkar.
+  · Tek dosya, internetsiz çalışır. Yazılar A+ ile büyütülebilir.
+  ══════════════════════════════════════════════════════════════
+-->
+<style>
+/* ═════════ PALET: Python kimliği + kağıt ═════════ */
+:root{
+  --paper:#f7f5f0; --card:#ffffff; --code-bg:#f8fafc; --out-bg:#f5f8f5;
+  --line:#e4e1d8; --line2:#d9dde4; --scrim:rgba(27,42,65,.45);
+  --ink:#1b2a41; --muted:#5c6b84; --faint:#7c8aa0;
+  --blue:#3776ab; --blue-d:#2b5f8f; --blue-t:#eaf2f9;
+  --yellow:#ffd43b; --yellow-d:#9a7b00; --yellow-t:#fff6d6;
+  --green:#1a7f37; --green-t:#eaf6ec; --red:#cf222e; --red-t:#fdeef0;
+  --purple:#8250df;
+  --tk-fn:#0550ae; --tk-str:#116329; --tk-num:#953800; --tk-op:#57606a; --tk-com:#8a94a6;
+  --mono:ui-monospace,"Cascadia Code","JetBrains Mono","Fira Code",Consolas,"SF Mono",Menlo,monospace;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --hh:58px; --nh:46px; --cfs:16px;
+  --rad:14px;
+}
+body.big{--cfs:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--paper);
+  font-size:16.5px;line-height:1.6;padding-top:var(--hh);
+  background-image:radial-gradient(#1b2a4109 1px,transparent 1.4px);
+  background-size:26px 26px;
+}
+::selection{background:#3776ab33}
+button{font-family:inherit;color:inherit}
+a{color:var(--blue-d)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+
+/* ═════════ Kendi dilimizde kaydırma çubuğu ═════════ */
+::-webkit-scrollbar{width:10px;height:9px}
+::-webkit-scrollbar-track{background:#efede6;border-radius:99px}
+::-webkit-scrollbar-thumb{background:#c3cfdc;border-radius:99px;border:2px solid #efede6}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+*{scrollbar-width:thin;scrollbar-color:#c3cfdc #efede6}
+
+/* ═════════ ÜST ÇUBUK ═════════ */
+#topbar{
+  position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:60;
+  display:flex;align-items:center;gap:12px;padding:0 clamp(12px,3vw,28px);
+  background:rgba(247,245,240,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:5px 7px;border-radius:10px}
+.brand:hover{background:#efede6}
+.brand-ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:1.15rem;
+  background:linear-gradient(135deg,var(--yellow),#ffe27a);border:1px solid #e6c93a;box-shadow:0 2px 6px #e6c93a55}
+.brand-tx{font-weight:800;font-size:.98rem;letter-spacing:-.01em;text-align:left;line-height:1.15}
+.brand-tx code{font-family:var(--mono);color:var(--blue-d)}
+.brand-tx small{display:block;font-weight:600;font-size:.64rem;color:var(--faint);letter-spacing:.12em;text-transform:uppercase}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:9px}
+.prog{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);
+  border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px}
+.prog b{font-family:var(--mono);color:var(--blue-d);font-size:.8rem}
+.prog .bar{width:54px;height:6px;border-radius:99px;background:#e9e6dd;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .5s cubic-bezier(.2,.7,.2,1);
+  background:linear-gradient(90deg,var(--blue),var(--yellow))}
+.prog.done{border-color:#bfe3c6;background:var(--green-t)}
+.prog.done b{color:var(--green)}
+.prog.pulse{animation:pulse .6s}
+@keyframes pulse{40%{transform:scale(1.08)}}
+.btn{cursor:pointer;border-radius:11px;font-weight:700;transition:.2s;border:1px solid transparent}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--blue);color:#fff;padding:9px 16px;font-size:.88rem;box-shadow:0 2px 8px #3776ab44}
+.btn.primary:hover{background:var(--blue-d)}
+.btn.ghost{background:var(--card);border-color:var(--line2);color:var(--muted);padding:8px 12px;font-size:.85rem}
+.btn.ghost:hover{color:var(--blue-d);border-color:var(--blue)}
+.btn.icon{width:38px;height:38px;display:grid;place-items:center;padding:0;font-size:1rem}
+.btn.icon.active{color:var(--yellow-d);border-color:var(--yellow);background:var(--yellow-t)}
+.btn.run{background:var(--blue);color:#fff;padding:8px 15px;font-size:.85rem;font-family:var(--mono);box-shadow:0 2px 8px #3776ab3d}
+.btn.run:hover{background:var(--blue-d)}
+.btn.run.did{background:var(--green)}
+.btn.sm{padding:6px 11px;font-size:.8rem;border-radius:9px}
+
+/* ═════════ BÖLÜM NAVİGASYONU ═════════ */
+#secnav{
+  position:sticky;top:var(--hh);z-index:50;height:var(--nh);
+  display:flex;align-items:center;gap:7px;padding:0 clamp(12px,3vw,28px);
+  background:rgba(247,245,240,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;
+}
+#secnav::-webkit-scrollbar{height:5px}
+.nchip{flex:none;display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  font-size:.8rem;font-weight:700;color:var(--muted);border:1px solid var(--line2);
+  background:var(--card);border-radius:99px;padding:5px 13px;transition:.2s}
+.nchip b{font-family:var(--mono);font-size:.68rem;color:var(--faint)}
+.nchip:hover{border-color:var(--blue);color:var(--blue-d)}
+.nchip.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.nchip.cur b{color:#cfe3f2}
+
+/* ═════════ YERLEŞİM ═════════ */
+main{max-width:1060px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 40px}
+section{scroll-margin-top:calc(var(--hh) + var(--nh) + 14px);padding-top:clamp(26px,4vh,44px)}
+.sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.sec-no{flex:none;font-family:var(--mono);font-weight:800;font-size:.9rem;color:var(--blue-d);
+  background:var(--card);border:1px solid var(--line2);border-bottom:3px solid var(--yellow);
+  border-radius:10px;padding:7px 11px;margin-top:3px}
+.sec-head h2{font-size:clamp(1.35rem,2.6vw,1.75rem);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.sec-head .intro{color:var(--muted);margin-top:6px;font-size:.96rem;max-width:780px}
+.sec-head .cnt{font-family:var(--mono);font-size:.68rem;color:var(--faint);margin-left:8px;white-space:nowrap}
+mark{background:linear-gradient(transparent 42%,#ffd43b7a 42%);color:inherit;padding:0 2px;border-radius:2px}
+code.k{font-family:var(--mono);font-size:.88em;background:var(--blue-t);color:var(--blue-d);
+  border:1px solid #d3e3f0;border-radius:6px;padding:1px 6px;white-space:nowrap}
+
+/* ═════════ HERO ═════════ */
+#hero{position:relative;padding-top:clamp(24px,4vh,42px)}
+#hero::before{content:'';position:absolute;inset:-20px -40px auto;height:340px;z-index:-1;pointer-events:none;
+  background:radial-gradient(420px 220px at 18% 20%,#3776ab14,transparent 70%),
+             radial-gradient(420px 240px at 85% 10%,#ffd43b26,transparent 70%)}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-d);margin-bottom:10px}
+#heroCode{
+  font-family:var(--mono);font-weight:700;letter-spacing:-.02em;line-height:1.35;
+  font-size:clamp(1.15rem,4.4vw,2.05rem);word-break:break-word;
+}
+#heroCode .h-fn{color:var(--tk-fn)}
+#heroCode .h-pun{color:var(--tk-op)}
+#heroCode .h-str{color:var(--tk-str);background:linear-gradient(transparent 68%,#ffd43b66 68%);border-radius:3px}
+#heroCode .caret{display:inline-block;color:var(--blue);animation:blink 1.1s steps(2) infinite;font-weight:400}
+@keyframes blink{50%{opacity:0}}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.lg{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.lg i{width:10px;height:10px;border-radius:3px;flex:none}
+.lg.l1 i{background:var(--tk-fn)}.lg.l2 i{background:var(--tk-op)}.lg.l3 i{background:var(--tk-str)}
+.lg code{font-family:var(--mono);font-weight:700;color:var(--ink)}
+#hero .lede{color:var(--muted);max-width:720px;margin:10px 0 16px;font-size:1rem}
+.hero-run{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#heroOut{font-family:var(--mono);font-size:1.02rem;font-weight:700;color:var(--green);
+  background:var(--green-t);border:1px solid #cde8d2;border-left:4px solid var(--green);
+  border-radius:10px;padding:9px 16px;min-width:220px;opacity:.45;transition:.3s}
+#heroOut.on{opacity:1;animation:lineIn .35s}
+#heroOut .p{color:var(--faint);font-weight:400;margin-right:8px}
+
+/* ═════════ ÖRNEK KARTI ═════════ */
+.cards{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);
+  box-shadow:0 1px 3px rgba(27,42,65,.05);transition:border-color .25s,box-shadow .25s;overflow:hidden}
+.card:hover{border-color:#cfd8e4;box-shadow:0 4px 16px rgba(27,42,65,.07)}
+.card-head{display:flex;align-items:flex-start;gap:12px;padding:13px 16px 11px;border-bottom:1px dashed var(--line)}
+.card-head h3{font-size:.97rem;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.edit-dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);border:1px solid #e6c93a;flex:none}
+.card-head .cap{font-size:.82rem;color:var(--muted);margin-top:3px;line-height:1.5;max-width:640px}
+.actions{margin-left:auto;display:flex;gap:7px;flex:none;align-items:center;flex-wrap:wrap}
+.card-body{display:grid;grid-template-columns:1.15fr 1fr}
+.pane{min-width:0;display:flex;flex-direction:column}
+.code-pane{background:var(--code-bg);border-right:1px solid var(--line)}
+.out-pane{background:var(--out-bg);transition:background .3s}
+.out-pane.err{background:var(--red-t)}
+.pane-tag{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.62rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding:8px 16px 0}
+.pane-tag .hint{margin-left:auto;letter-spacing:.02em;text-transform:none;color:var(--blue);font-weight:600}
+.status{display:inline-flex;align-items:center;gap:5px;margin-left:auto;letter-spacing:.02em;text-transform:none}
+.status i{width:8px;height:8px;border-radius:50%;background:#c3cbd8;transition:.3s}
+.status em{font-style:normal;font-weight:600;color:var(--faint)}
+.out-pane.ok .status i{background:var(--green);box-shadow:0 0 6px #1a7f3766}
+.out-pane.ok .status em{color:var(--green)}
+.out-pane.err .status i{background:var(--red);box-shadow:0 0 6px #cf222e66}
+.out-pane.err .status em{color:var(--red)}
+
+/* ═════════ CANLI EDİTÖR (şeffaf textarea + vurgu katmanı) ═════════ */
+.editor{position:relative;margin:8px 12px 12px;border:1px solid var(--line2);border-radius:10px;
+  background:#fff;transition:border-color .2s,box-shadow .2s;font-family:var(--mono);
+  font-size:var(--cfs);line-height:1.7}
+.editor:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #3776ab22}
+.editor .hl,.editor .src{
+  margin:0;padding:13px 15px;font:inherit;line-height:inherit;letter-spacing:0;
+  white-space:pre;tab-size:4;border:0;
+}
+.editor .hl{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:var(--ink);
+  user-select:none;-webkit-user-select:none}
+.editor .hl code{display:block;font:inherit}
+.editor .src{
+  position:relative;display:block;width:100%;background:transparent;color:transparent;
+  caret-color:var(--blue-d);resize:none;outline:none;overflow:auto;min-height:76px;
+}
+.editor .src::selection{background:#3776ab2e;color:transparent}
+.editor .src::placeholder{color:var(--faint)}
+.tk-fn{color:var(--tk-fn);font-weight:700}
+.tk-str{color:var(--tk-str)}
+.tk-num{color:var(--tk-num)}
+.tk-op{color:var(--tk-op)}
+.tk-kw{color:var(--purple);font-weight:600}
+.tk-com{color:var(--tk-com);font-style:italic}
+.tk-id{color:var(--ink)}
+.tk-err{color:var(--red);text-decoration:underline wavy var(--red);text-decoration-thickness:1.5px;text-underline-offset:4px}
+
+/* ═════════ ÇIKTI ═════════ */
+.out-body{padding:9px 16px 14px;font-family:var(--mono);font-size:calc(var(--cfs) - 1px);
+  line-height:1.7;flex:1;overflow:auto;max-height:280px;border-left:3px solid transparent;transition:border-color .3s}
+.out-pane.ok .out-body{border-left-color:var(--green)}
+.out-pane.err .out-body{border-left-color:var(--red)}
+.out-line{white-space:pre-wrap;word-break:break-word;min-height:1.7em;animation:lineIn .3s both;animation-delay:calc(var(--i)*80ms)}
+@keyframes lineIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.out-idle{color:var(--faint);font-style:italic;font-family:var(--sans);font-size:.86rem}
+.out-empty{color:var(--faint);font-style:italic;font-family:var(--sans);font-size:.86rem}
+.trunc{font-family:var(--sans);font-size:.76rem;color:var(--yellow-d);background:var(--yellow-t);
+  border:1px solid #eeda9a;border-radius:8px;padding:5px 10px;margin-top:7px}
+.err-box{animation:lineIn .3s}
+.err-type{color:var(--red);font-weight:700;white-space:pre-wrap;word-break:break-word}
+.err-line{color:var(--muted);font-size:.82em;margin-top:5px;white-space:pre-wrap;word-break:break-word}
+.err-line code{background:#fff;border:1px solid var(--line2);border-radius:5px;padding:1px 6px}
+.err-hint{font-family:var(--sans);font-size:.82rem;color:var(--ink);background:#fff;
+  border:1px solid #f2c7cc;border-left:3px solid var(--red);border-radius:8px;padding:7px 11px;margin-top:9px;line-height:1.5}
+
+/* ═════════ SERBEST ALAN ═════════ */
+.free .card-body{grid-template-columns:1.15fr 1fr}
+.free .editor .src{min-height:214px}
+.free .out-body{max-height:380px}
+.ideas{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:0 16px 13px}
+.ideas span{font-size:.76rem;color:var(--faint)}
+.idea{cursor:pointer;font-family:var(--mono);font-size:.74rem;color:var(--blue-d);
+  background:var(--blue-t);border:1px solid #cfe0ee;border-radius:99px;padding:4px 12px;transition:.2s}
+.idea:hover{background:#dcebf6;border-color:var(--blue)}
+
+/* ═════════ TOAST & FOOTER ═════════ */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(14px);z-index:90;
+  display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:99px;
+  padding:10px 20px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px var(--scrim);max-width:92vw}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#toast button{background:var(--yellow);color:var(--ink);border:0;border-radius:99px;padding:5px 14px;font-weight:800;font-size:.8rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:20px clamp(14px,3vw,28px) 30px;
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  max-width:1060px;margin-left:auto;margin-right:auto;color:var(--faint);font-size:.8rem}
+footer kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line2);border-bottom-width:2px;
+  background:var(--card);border-radius:6px;padding:1px 7px;color:var(--muted)}
+footer .keys{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+
+/* ═════════ GİRİŞ ANİMASYONU ═════════ */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.in{opacity:1;transform:none}
+
+/* ═════════ DUYARLI ═════════ */
+@media (max-width:860px){
+  .card-body,.free .card-body{grid-template-columns:1fr}
+  .code-pane{border-right:0;border-bottom:1px solid var(--line)}
+  .card-head{flex-wrap:wrap}
+  .actions{margin-left:0;width:100%;justify-content:flex-start}
+  .out-body{max-height:220px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .brand-tx small{display:none}
+  .prog span{display:none}
+  .prog .bar{width:36px}
+  #runAllTx{display:none}
+  .btn.primary{padding:9px 12px}
+  .sec-head{gap:10px}
+  .lg{font-size:.72rem}
+}
+@media (max-width:440px){
+  .brand-tx{display:none}
+  .prog{padding:5px 9px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .out-line,.err-box,#heroOut.on{animation:none!important}
+  #heroCode .caret{animation:none}
+  *{transition-duration:.01ms!important}
+}
+@media print{
+  #topbar,#secnav,.actions,.ideas,#toast,footer .keys{display:none!important}
+  body{background:#fff;padding-top:0}
+  .card{break-inside:avoid;box-shadow:none}
+  .reveal{opacity:1!important;transform:none!important}
+  .editor .src{color:var(--ink)}
+  .editor .hl{display:none}
+}
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <button class="brand" id="brandBtn" aria-label="Başa dön">
+    <span class="brand-ic">🐍</span>
+    <span class="brand-tx"><code>print()</code> Ders Kağıdı<small>Python · İlk Komut</small></span>
+  </button>
+  <div class="top-right">
+    <div class="prog" id="prog" title="Çalıştırdığın örnek sayısı">
+      <span>Denenen</span><b id="progNum">0/16</b><span class="bar"><i id="progFill"></i></span>
+    </div>
+    <button class="btn primary" id="runAll" title="Bütün örnekleri sırayla çalıştır">▶ <span id="runAllTx">Tümünü Çalıştır</span></button>
+    <button class="btn ghost icon" id="bigBtn" aria-pressed="false" title="Yazıları büyüt / küçült">A+</button>
+    <button class="btn ghost icon" id="resetAll" title="Her şeyi başa al (geri alınabilir)">↺</button>
+  </div>
+</header>
+
+<nav id="secnav" aria-label="Bölümler"></nav>
+
+<main>
+  <!-- ═════════ HERO: kodun kendisi başlık ═════════ -->
+  <section id="hero" aria-label="Giriş">
+    <p class="eyebrow reveal" style="--i:0">Python · İlk Komut</p>
+    <h1 id="heroCode" class="reveal" style="--i:1"><span class="h-fn">print</span><span class="h-pun">(</span><span class="h-str">"Merhaba, Dünya!"</span><span class="h-pun">)</span><span class="caret">▌</span></h1>
+    <div class="legend reveal" style="--i:2">
+      <span class="lg l1"><i></i><code>print</code> komutun adı</span>
+      <span class="lg l2"><i></i><code>( )</code> içine yazılacaklar girer</span>
+      <span class="lg l3"><i></i><code>"…"</code> tırnak: “bu bir metin”</span>
+    </div>
+    <p class="lede reveal" style="--i:3"><code class="k">print()</code> bilgisayara <mark>“bunu ekrana yaz”</mark> demenin yoludur. Bu kağıttaki bütün kodlar <b>düzenlenebilir</b>: üzerine yaz, değiştir, çalıştır — sonucu hemen yanında gör.</p>
+    <div class="hero-run reveal" style="--i:4">
+      <button class="btn run" id="heroRun">▶ Çalıştır</button>
+      <button class="btn ghost sm" id="heroCopy">⧉ Kopyala</button>
+      <div id="heroOut" aria-live="polite"><span class="p">➜</span><span id="heroOutTx">sonucu burada göreceksin</span></div>
+    </div>
+  </section>
+
+  <div id="sections"></div>
+</main>
+
+<footer>
+  <span>🐍 <b>print() Ders Kağıdı</b> · Bilişim Teknolojileri · Bu sayfa internetsiz çalışır 📴</span>
+  <span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> çalıştır · <kbd>Tab</kbd> 4 boşluk · <kbd>Esc</kbd> editörden çık</span>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"><span id="toastTx"></span><button id="toastAct" hidden></button></div>
+<noscript><div style="position:fixed;inset:0;z-index:99;background:#f7f5f0;display:grid;place-items:center;padding:30px;text-align:center;font-family:sans-serif">Bu kağıt için JavaScript gerekli — kodlar tarayıcıda böyle çalışabiliyor. 🙏</div></noscript>
+
+<script>
+(function(){
+'use strict';
+/* ═══════════════ YARDIMCILAR ═══════════════ */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={
+ get(){try{return JSON.parse(localStorage.getItem('print-kagit-v1')||'{}')}catch(e){return{}}},
+ set(v){try{localStorage.setItem('print-kagit-v1',JSON.stringify(v))}catch(e){}}
+};
+let saved=store.get(); if(!saved.cards)saved.cards={};
+let saveT=0;
+const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>store.set(saved),250);};
+
+/* ═══════════════ MİNİ PYTHON: TOKENIZER ═══════════════ */
+function tokenize(src){
+ const toks=[];let i=0,line=1,depth=0,err=null;
+ const push=(t,s,e,v)=>toks.push({t,s,e,v,line});
+ const idS=c=>/[A-Za-z_ğüşöçıİĞÜŞÖÇ]/.test(c);
+ const idC=c=>idS(c)||/[0-9]/.test(c);
+ while(i<src.length){
+  const c=src[i];
+  if(c==='\n'){if(depth===0)push('nl',i,i+1);i++;line++;continue;}
+  if(c===' '||c==='\t'||c==='\r'){i++;continue;}
+  if(c==='#'){const s=i;while(i<src.length&&src[i]!=='\n')i++;push('com',s,i,src.slice(s,i));continue;}
+  if(c==='"'||c==="'"){
+   const s=i,q=c,triple=src.substr(i,3)===q+q+q,startLine=line;
+   let j=i+(triple?3:1),val='',closed=false;
+   while(j<src.length){
+    if(triple&&src.substr(j,3)===q+q+q){closed=true;j+=3;break;}
+    if(!triple&&src[j]===q){closed=true;j++;break;}
+    if(!triple&&src[j]==='\n')break;
+    if(src[j]==='\\'&&j+1<src.length){
+     const n=src[j+1],map={n:'\n',t:'\t',r:'\r','\\':'\\',"'":"'",'"':'"'};
+     if(n==='\n'){line++;j+=2;continue;}
+     val+=(map[n]!==undefined?map[n]:'\\'+n);j+=2;continue;
+    }
+    if(src[j]==='\n')line++;
+    val+=src[j];j++;
+   }
+   push('str',s,j,val);i=j;
+   if(!closed){err={start:s,end:j,line:startLine,type:'SyntaxError',
+    msg:triple?'unterminated triple-quoted string literal':'unterminated string literal'};break;}
+   continue;
+  }
+  if(/[0-9]/.test(c)||(c==='.'&&/[0-9]/.test(src[i+1]||''))){
+   const s=i;let j=i,isF=false;
+   while(j<src.length&&/[0-9]/.test(src[j]))j++;
+   if(src[j]==='.'&&!idS(src[j+1]||'')){isF=true;j++;while(j<src.length&&/[0-9]/.test(src[j]))j++;}
+   push('num',s,j,{v:parseFloat(src.slice(s,j)),isF});i=j;continue;
+  }
+  if(idS(c)){const s=i;let j=i+1;while(j<src.length&&idC(src[j]))j++;push('id',s,j,src.slice(s,j));i=j;continue;}
+  const two=src.substr(i,2);
+  if(two==='//'||two==='**'){push('op',i,i+2,two);i+=2;continue;}
+  if('+-*/%(),='.includes(c)){
+   push((c==='('||c===')'||c===',')?'pun':'op',i,i+1,c);
+   if(c==='(')depth++;if(c===')')depth=Math.max(0,depth-1);
+   i++;continue;
+  }
+  push('bad',i,i+1,c);
+  err={start:i,end:i+1,line,type:'SyntaxError',msg:'invalid syntax'};break;
+ }
+ return{toks,err};
+}
+
+/* ═══════════════ MİNİ PYTHON: DEĞERLER & İŞLEMLER ═══════════════ */
+const typeName=v=>v.t==='str'?'str':(v.isF?'float':'int');
+const pyStr=v=>{
+ if(v.t==='str')return v.v;
+ if(v.isF)return Number.isInteger(v.v)?v.v.toFixed(1):String(v.v);
+ return String(v.v);
+};
+let truncated=false;
+function repeatStr(s,n){
+ if(n<=0||s.length===0)return'';
+ if(s.length*n>4000){truncated=true;return s.repeat(Math.floor(4000/s.length));}
+ return s.repeat(n);
+}
+function opErr(t,op,a,b){throw{type:'TypeError',line:t.line,
+ msg:"unsupported operand type(s) for "+op+": '"+typeName(a)+"' and '"+typeName(b)+"'"};}
+function applyOp(t,op,a,b){
+ const num=x=>x.t==='num';
+ if(op==='+'){
+  if(num(a)&&num(b))return{t:'num',v:a.v+b.v,isF:a.isF||b.isF};
+  if(a.t==='str'&&b.t==='str')return{t:'str',v:a.v+b.v};
+  if(a.t==='str')throw{type:'TypeError',line:t.line,msg:'can only concatenate str (not "'+typeName(b)+'") to str'};
+  opErr(t,'+',a,b);
+ }
+ if(op==='*'){
+  if(num(a)&&num(b))return{t:'num',v:a.v*b.v,isF:a.isF||b.isF};
+  if(a.t==='str'&&num(b)){if(b.isF)throw{type:'TypeError',line:t.line,msg:"can't multiply sequence by non-int of type 'float'"};return{t:'str',v:repeatStr(a.v,b.v)};}
+  if(num(a)&&b.t==='str'){if(a.isF)throw{type:'TypeError',line:t.line,msg:"can't multiply sequence by non-int of type 'float'"};return{t:'str',v:repeatStr(b.v,a.v)};}
+  if(a.t==='str'||b.t==='str'){const o=a.t==='str'?b:a;throw{type:'TypeError',line:t.line,msg:"can't multiply sequence by non-int of type '"+typeName(o)+"'"};}
+  opErr(t,'*',a,b);
+ }
+ if(!num(a)||!num(b))opErr(t,op,a,b);
+ if(op==='-')return{t:'num',v:a.v-b.v,isF:a.isF||b.isF};
+ if(op==='/'){if(b.v===0)throw{type:'ZeroDivisionError',line:t.line,msg:'division by zero'};return{t:'num',v:a.v/b.v,isF:true};}
+ if(op==='//'){if(b.v===0)throw{type:'ZeroDivisionError',line:t.line,msg:'integer division or modulo by zero'};
+  return{t:'num',v:Math.floor(a.v/b.v),isF:a.isF||b.isF};}
+ if(op==='%'){if(b.v===0)throw{type:'ZeroDivisionError',line:t.line,msg:'integer division or modulo by zero'};
+  return{t:'num',v:((a.v%b.v)+b.v)%b.v,isF:a.isF||b.isF};}
+ if(op==='**'){
+  if(a.v===0&&b.v<0)throw{type:'ZeroDivisionError',line:t.line,msg:'0.0 cannot be raised to a negative power'};
+  if(Math.abs(b.v)>512)throw{type:'OverflowError',line:t.line,msg:'sayı çok büyüdü',hint:'Daha küçük sayılar dene 🙂'};
+  const r=Math.pow(a.v,b.v);
+  if(!isFinite(r)||Math.abs(r)>1e15)throw{type:'OverflowError',line:t.line,msg:'sayı çok büyüdü',hint:'Daha küçük sayılar dene 🙂'};
+  return{t:'num',v:r,isF:a.isF||b.isF||b.v<0};
+ }
+ opErr(t,op,a,b);
+}
+
+/* ═══════════════ MİNİ PYTHON: ÇÖZÜMLE & ÇALIŞTIR ═══════════════ */
+const BP={'**':7,'*':5,'/':5,'//':5,'%':5,'+':3,'-':3};
+function runPy(src){
+ truncated=false;
+ const{toks,err}=tokenize(src);
+ if(err)return{error:finishErr(err,src)};
+ const ts=toks.filter(t=>t.t!=='com');
+ let p=0,out='';
+ const peek=()=>ts[p],eat=()=>ts[p++];
+ const fail=(tok,type,msg,hint)=>{throw{type,msg,line:tok?tok.line:1,hint};};
+ function primary(){
+  const t=eat();
+  if(!t)fail(null,'SyntaxError','unexpected EOF','Komut yarım kaldı — parantezi ve tırnağı kapatmayı dene.');
+  if(t.t==='op'&&(t.v==='-'||t.v==='+')){
+   const v=parseExpr(6);
+   if(v.t!=='num')fail(t,'TypeError',"bad operand type for unary "+t.v+": '"+typeName(v)+"'");
+   return t.v==='-'?{t:'num',v:-v.v,isF:v.isF}:v;
+  }
+  if(t.t==='num')return{t:'num',v:t.v.v,isF:t.v.isF};
+  if(t.t==='str'){let v=t.v;while(peek()&&peek().t==='str')v+=eat().v;return{t:'str',v};}
+  if(t.t==='pun'&&t.v==='('){
+   const v=parseExpr(0);const c=eat();
+   if(!c||c.v!==')')fail(t,'SyntaxError',"'(' was never closed");
+   return v;
+  }
+  if(t.t==='id'){
+   if(t.v==='print')fail(t,'SyntaxError','print bir değer değildir','İç içe print yazılmaz; her print kendi satırında olmalı.');
+   const hint=t.v.toLowerCase()==='print'
+    ?'Python büyük/küçük harfe duyarlı: print küçük harfle yazılır.'
+    :'Bu kağıtta değişken yok 🙂 Değeri doğrudan yaz: print("'+t.v+'")';
+   fail(t,'NameError',"name '"+t.v+"' is not defined",hint);
+  }
+  fail(t,'SyntaxError','invalid syntax');
+ }
+ function parseExpr(min){
+  let left=primary();
+  for(;;){
+   const t=peek();
+   if(!t||t.t!=='op'||!(t.v in BP))break;
+   const bp=BP[t.v];if(bp<min)break;
+   eat();
+   const right=parseExpr(t.v==='**'?bp:bp+1);
+   left=applyOp(t,t.v,left,right);
+  }
+  return left;
+ }
+ try{
+  while(p<ts.length){
+   const t=peek();
+   if(t.t==='nl'){eat();continue;}
+   if(t.t==='id'&&t.v==='print'){
+    const pt=eat(),open=peek();
+    if(!open||open.v!=='(')fail(pt,'SyntaxError',"Missing parentheses in call to 'print'. Did you mean print(...)?",'print\'ten sonra parantez aç: print("Merhaba")');
+    eat();
+    const args=[],kw={};
+    /* bir argümandan sonra: virgül varsa yut ve devam et, yoksa bitir */
+    const more=()=>{
+     const n=peek();
+     if(n&&n.t==='pun'&&n.v===','){eat();return !(peek()&&peek().v===')');}
+     return false;
+    };
+    if(peek()&&peek().v!==')'){
+     for(;;){
+      if(!peek())fail(open,'SyntaxError',"'(' was never closed");
+      const a=peek();
+      if(a.t==='id'&&ts[p+1]&&ts[p+1].t==='op'&&ts[p+1].v==='='){
+       eat();eat();
+       const val=parseExpr(0);
+       if(a.v!=='sep'&&a.v!=='end')fail(a,'TypeError',"'"+a.v+"' is an invalid keyword argument for print()",'print sadece sep ve end ayarlarını bilir.');
+       if(val.t!=='str')fail(a,'TypeError',a.v+' must be None or a string, not '+typeName(val),a.v+' bir metin olmalı — tırnak içinde yaz.');
+       if(kw[a.v]!==undefined)fail(a,'SyntaxError','keyword argument repeated: '+a.v,'Aynı ayarı iki kez yazdın — birini sil.');
+       kw[a.v]=val.v;
+       if(!more())break;
+       continue;
+      }
+      if(Object.keys(kw).length)fail(a,'SyntaxError','positional argument follows keyword argument','Önce değerler, sonra sep/end yazılır.');
+      args.push(parseExpr(0));
+      if(!more())break;
+     }
+    }
+    const close=eat();
+    if(!close||close.v!==')')fail(open,'SyntaxError',"'(' was never closed");
+    const after=peek();
+    if(after&&after.t!=='nl')fail(after,'SyntaxError','invalid syntax','Her komut kendi satırında olmalı.');
+    out+=args.map(pyStr).join(kw.sep!==undefined?kw.sep:' ')+(kw.end!==undefined?kw.end:'\n');
+    if(out.length>20000){out=out.slice(0,20000);truncated=true;}
+    continue;
+   }
+   if(t.t==='id'&&ts[p+1]&&ts[p+1].t==='op'&&ts[p+1].v==='=')
+    fail(t,'SyntaxError','invalid syntax','Değişkenler bu derste yok 🙂 Değeri doğrudan print içine yaz.');
+   if(t.t==='id')fail(t,'NameError',"name '"+t.v+"' is not defined",'Ekrana yazdırmak için print(...) kullan.');
+   fail(t,'SyntaxError','invalid syntax','Satır print(...) ile başlamalı.');
+  }
+ }catch(e){
+  if(e&&e.type)return{error:finishErr(e,src)};
+  console.error(e);
+  return{error:{type:'SyntaxError',msg:'invalid syntax',line:1,src:'',hint:'Beklenmeyen bir durum — kodu kontrol et.'}};
+ }
+ return{out,truncated};
+}
+function finishErr(e,src){
+ const lineTxt=(src.split('\n')[e.line-1]||'').trim();
+ let hint=e.hint;
+ if(!hint){
+  if(/unterminated/.test(e.msg))hint='Tırnağı açtın ama kapatmadın. Her tırnağın bir eşi olmalı!';
+  else if(/never closed/.test(e.msg))hint='Parantezi kapatmayı unuttun — sona ) eklemeyi dene.';
+  else if(/concatenate|unsupported operand/.test(e.msg))hint='Metinle sayı + ile birleşmez. Çözüm: virgül kullan → print("Yaşım:", 15) ya da sayıyı tırnağa al → "15"';
+  else if(/multiply sequence/.test(e.msg))hint='Metin sadece tam sayı ile çarpılır: "Ha" * 3';
+  else if(/division|modulo|raised/.test(e.msg))hint='Bir sayı 0\'a bölünemez.';
+  else if(/Missing parentheses/.test(e.msg))hint='print bir komuttur: print("Merhaba") şeklinde parantezle yazılır.';
+  else hint='Python bu satırı anlayamadı — yazımı kontrol et.';
+ }
+ return{type:e.type,msg:e.msg,line:e.line,src:lineTxt,hint};
+}
+
+/* ═══════════════ CANLI SÖZDİZİMİ VURGUSU ═══════════════ */
+function highlight(src){
+ const{toks,err}=tokenize(src);
+ let html='',last=0;
+ const cls=t=>{
+  if(t.t==='str')return err&&t.s>=err.start?'tk-err':'tk-str';
+  if(t.t==='num')return'tk-num';
+  if(t.t==='com')return'tk-com';
+  if(t.t==='bad')return'tk-err';
+  if(t.t==='id')return t.v==='print'?'tk-fn':(t.v==='sep'||t.v==='end')?'tk-kw':'tk-id';
+  return'tk-op';
+ };
+ for(const t of toks){
+  if(t.t==='nl'){html+=esc(src.slice(last,t.e));last=t.e;continue;}
+  html+=esc(src.slice(last,t.s))+'<span class="'+cls(t)+'">'+esc(src.slice(t.s,t.e))+'</span>';
+  last=t.e;
+ }
+ html+=esc(src.slice(last));
+ return html+'\n';
+}
+
+/* ═══════════════ İÇERİK ═══════════════ */
+const SECTIONS=[
+ {id:'nedir',no:'01',title:'print() nedir?',
+  intro:'<code class="k">print()</code> bilgisayara <mark>“bunu ekrana yaz”</mark> demenin yoludur. <b>print</b> komutun adıdır; parantezin içine yazdırmak istediğimiz şeyi koyarız. Komutlar <mark>yukarıdan aşağıya sırayla</mark> çalışır. Kodların üzerine yazıp değiştirebilirsin!',
+  cards:[
+   {id:'ilk',title:'Üç komut, üç satır',cap:'Çıktıdaki sıraya dikkat: komutlar yazıldıkları sırayla çalışır.',hint:true,
+    code:['print("Merhaba!")','print("Ben Python öğreniyorum.")','print("Bu üçüncü satır.")'].join('\n')},
+   {id:'bos',title:'Boş print() boş satır açar',cap:'Parantezin içi boşsa Python sadece yeni satıra geçer.',
+    code:['print("Üstte")','print()','print("Altta — arada boş satır var")'].join('\n')}
+  ]},
+ {id:'tirnak',no:'02',title:'Tırnaklar',
+  intro:'Tırnak, Python\'a <mark>“bu bir metin, olduğu gibi yaz”</mark> der. Üç çeşidi vardır: <b>tek</b>, <b>çift</b> ve <b>üçlü</b>. Üçlü tırnak birden fazla satırı olduğu gibi yazmaya yarar.',
+  cards:[
+   {id:'uc',title:'Üç tırnak, aynı sonuç',cap:'Tek de olur, çift de, üçlü de — metin metindir.',
+    code:['print(\'Elma\')','print("Elma")','print("""Elma""")'].join('\n')},
+   {id:'kesme',title:'Kesme işareti: Aziz\'in Kalemi',cap:'İçinde \' geçen metni çift tırnakla yazmak en kolayı.',
+    code:'print("Aziz\'in Kalemi")'},
+   {id:'menu',title:'Üçlü tırnakla MENÜ',cap:'Üçlü tırnak, satır sonlarını olduğu gibi korur — Enter\'lar aynen yazılır.',
+    code:'print("""MENÜ\n1. Oyna\n2. Çık""")'}
+  ]},
+ {id:'virgul',no:'03',title:'Virgül ve Artı',
+  intro:'<mark>Virgül</mark> değerleri yan yana yazar ve araya <b>boşluk</b> koyar. <mark>Artı</mark> ise metinleri yapıştırır; boşluk koymaz — boşluğu istiyorsan sen koymalısın.',
+  cards:[
+   {id:'virgul1',title:'Virgül: araya boşluk',cap:'İki değer, arada bir boşluk: Python dersi',
+    code:'print("Python", "dersi")'},
+   {id:'arti',title:'Artı: yapıştır (boşluğu sen koy)',cap:'İkinci satırdaki "Python " kelimesinin sonundaki boşluğa dikkat!',
+    code:['print("Python" + "dersi")','print("Python " + "dersi")'].join('\n')},
+   {id:'yas',title:'Virgül sayıyla da olur',cap:'Virgül metinle sayıyı yan yana yazar. Artı yazamaz — hata olur! (06\'da dene)',
+    code:'print("Yaşım:", 15)'}
+  ]},
+ {id:'sayi',no:'04',title:'Sayı ve Metin',
+  intro:'<code class="k">5</code> bir <b>sayıdır</b>, <code class="k">"5"</code> ise <b>metindir</b>. Sayılar toplanır, metinler yan yana eklenir. <code class="k">*</code> ile metni tekrar ettirebiliriz.',
+  cards:[
+   {id:'topla',title:'Sayı mı, metin mi?',cap:'Tırnak içindeki 5 artık sayı değil, yazıdır: toplamaz, yapıştırır.',
+    code:['print(5 + 3)','print("5" + "3")'].join('\n')},
+   {id:'etiket',title:'Etiket ve hesap birlikte',cap:'Metin etiket olur, virgülden sonrası hesaplanır.',
+    code:'print("5 + 3 =", 5 + 3)'},
+   {id:'tekrar',title:'* ile tekrar: desen yap',cap:'"Ha" * 3 → üç kere Ha. Çizgiyle ayraç çizmek çok kullanışlı!',
+    code:['print("Ha" * 3)','print("-" * 15)'].join('\n')}
+  ]},
+ {id:'bonus',no:'05',title:'Bonus: sep ve end',
+  intro:'print\'in iki küçük ayarı var: <code class="k">sep</code> araya konan işareti, <code class="k">end</code> satır sonunu belirler. İkisi de <b>metindir</b> — tırnak içinde yazılır ve <mark>en sona</mark> yazılır.',
+  cards:[
+   {id:'sep',title:'sep: araya ne konsun?',cap:'Virgülün koyduğu boşluk yerine kendi işaretini koy. sep="" hiç boşluk koymaz.',
+    code:['print("Elma", "Armut", "Kiraz", sep="-")','print("1", "2", "3", sep="")'].join('\n')},
+   {id:'end',title:'end: satır sonunu değiştir',cap:'Normalde satır sonunda Enter vardır. end=" " koyunca ikinci print aynı satırda devam eder!',
+    code:['print("Merhaba", end=" ")','print("Dünya!")'].join('\n')},
+   {id:'ikisi',title:'İkisi birlikte: sep + end',cap:'Önce değerler, sonra ayarlar. Üç print, tek satır çıktı!',
+    code:['print("28", "12", "2026", sep="/", end=" → ")','print("Bugün", end=" ")','print("Python günü!")'].join('\n')}
+  ]},
+ {id:'hata',no:'06',title:'Sık Yapılan Hatalar',
+  intro:'Hata yapmak normaldir! Python sana <mark>neyin yanlış olduğunu</mark> söyler. Kırmızı mesajı oku, kodu <b>düzelt</b> ve tekrar çalıştır — yeşil olunca başardın. 💪',
+  cards:[
+   {id:'h1',title:'Tırnak kapanmamış',cap:'Kapanış tırnağını ekle, sonra çalıştır.',
+    code:'print("Merhaba)'},
+   {id:'h2',title:'Metin + sayı olmaz',cap:'Çözüm: virgül kullan ya da 15\'i tırnağa al: "15"',
+    code:'print("Yaşım: " + 15)'},
+   {id:'h3',title:'Parantez kapanmamış',cap:'Sona ) eklemeyi dene.',
+    code:'print("Merhaba"'}
+  ]}
+];
+const FREE={id:'free',title:'Kendi Kodunu Yaz',
+ code:['# Kendi denemeni yap! Buraya yaz, çalıştır.','print("Merhaba, ben Aziz")','print("=" * 22)','print("Bugün", "Python", "öğreniyorum")','print("🐍" * 5)'].join('\n')};
+const IDEAS=[
+ {t:'Adını yaz',c:'print("Adım:", "buraya adını yaz")'},
+ {t:'Yılan deseni',c:'print("🐍" * 10)'},
+ {t:'sep ile tarih',c:'print("28", "12", "2026", sep="/")'},
+ {t:'Menü',c:'print("""MENÜ\n1. Oyna\n2. Çık""")'}
+];
+const TOTAL=SECTIONS.reduce((n,s)=>n+s.cards.length,0);
+
+/* ═══════════════ DOM İNŞASI ═══════════════ */
+const nav=$('#secnav'),wrap=$('#sections');
+const NAVLIST=[...SECTIONS.map(s=>({id:s.id,no:s.no,t:s.title.replace('Bonus: ','')})),{id:'serbest',no:'07',t:'Kendi Kodun'}];
+nav.innerHTML=NAVLIST.map(n=>'<a class="nchip" href="#'+n.id+'" data-sec="'+n.id+'"><b>'+n.no+'</b>'+esc(n.t)+'</a>').join('');
+function cardHTML(c,free){
+ return '<article class="card reveal'+(free?' free':'')+'" id="card-'+c.id+'" data-id="'+c.id+'" style="--i:'+(free?1:0)+'">'+
+  '<div class="card-head"><div><h3>'+esc(c.title)+' <span class="edit-dot" hidden title="Değiştirildi"></span></h3>'+
+  (c.cap?'<p class="cap">'+c.cap+'</p>':'<p class="cap">Değiştir, çalıştır, sonucu gör. <kbd style="font-family:var(--mono);font-size:.72rem;border:1px solid var(--line2);border-radius:5px;padding:0 5px;background:var(--code-bg)">Ctrl+Enter</kbd> hızlı çalıştırır.</p>')+'</div>'+
+  '<div class="actions">'+
+   '<button class="btn run" title="Çalıştır (Ctrl+Enter)">▶ Çalıştır</button>'+
+   '<button class="btn ghost sm copy" title="Kodu kopyala">⧉ Kopyala</button>'+
+   (free?'<button class="btn ghost sm dl" title=".py dosyası olarak indir">⤓ İndir</button><button class="btn ghost sm clear" title="Editörü temizle (geri alınabilir)">⌫ Temizle</button>':'')+
+   '<button class="btn ghost sm undo" title="Özgün örneğe dön" hidden>↺ Örnek</button>'+
+  '</div></div>'+
+  '<div class="card-body">'+
+   '<div class="pane code-pane"><div class="pane-tag">KOD'+(c.hint?'<span class="hint">✎ üzerine yazabilirsin</span>':'')+'</div>'+
+    '<div class="editor"><pre class="hl" aria-hidden="true"><code></code></pre>'+
+    '<textarea class="src" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="'+esc(c.title)+' — düzenlenebilir Python kodu"'+(free?' placeholder="# Buraya kendi kodunu yaz…"':'')+'></textarea></div>'+
+    (free?'<div class="ideas"><span>Fikir:</span>'+IDEAS.map((x,i)=>'<button class="idea" data-i="'+i+'">'+esc(x.t)+'</button>').join('')+'</div>':'')+
+   '</div>'+
+   '<div class="pane out-pane"><div class="pane-tag">ÇIKTI<span class="status"><i></i><em>hazır</em></span></div>'+
+    '<div class="out-body"><span class="out-idle">▶ Çalıştır, sonucu burada gör</span></div></div>'+
+  '</div></article>';
+}
+wrap.innerHTML=SECTIONS.map(s=>
+ '<section id="'+s.id+'" aria-label="'+esc(s.title)+'"><div class="sec-head reveal"><span class="sec-no">'+s.no+'</span>'+
+ '<div><h2>'+esc(s.title)+'<span class="cnt">'+s.cards.length+' örnek</span></h2><p class="intro">'+s.intro+'</p></div></div>'+
+ '<div class="cards">'+s.cards.map((c,i)=>cardHTML(c).replace('style="--i:0"','style="--i:'+(i%3)+'"')).join('')+'</div></section>'
+).join('')+
+'<section id="serbest" aria-label="Kendi Kodunu Yaz"><div class="sec-head reveal"><span class="sec-no">07</span>'+
+'<div><h2>Kendi Kodunu Yaz</h2><p class="intro">Şimdi sıra sende. Kodu değiştir, çalıştır, sonucu gör. Beğendiğin kodu <mark>.py olarak indir</mark>, evde dene!</p></div></div>'+
+cardHTML(FREE,true)+'</section>';
+
+/* ═══════════════ EDİTÖR & KART MOTORU ═══════════════ */
+const cards=[];
+function makeCard(el,orig,isFree){
+ const ta=$('.src',el),hl=$('.hl code',el),
+       outPane=$('.out-pane',el),outBody=$('.out-body',el),statusEm=$('.status em',el),
+       runBtn=$('.run',el),undoBtn=$('.undo',el),dot=$('.edit-dot',el);
+ const id=el.dataset.id;
+ const st=saved.cards[id]||{};
+ const card={id,el,ta,orig,isFree,ran:!!st.ran,flashT:0};
+ function lh(){return parseFloat(getComputedStyle(ta).lineHeight)||27;}
+ function sync(){hl.parentElement.scrollTop=ta.scrollTop;hl.parentElement.scrollLeft=ta.scrollLeft;}
+ function size(){
+  const lines=ta.value.split('\n').length;
+  const min=isFree?8*lh()+26:3*lh()+26, max=isFree?430:300;
+  ta.style.height=Math.max(min,Math.min(max,lines*lh()+26))+'px';
+  sync();
+ }
+ function paint(){hl.innerHTML=highlight(ta.value);}
+ function refreshEdit(){const e=ta.value!==orig;dot.hidden=!e;undoBtn.hidden=!e;}
+ function persist(){saved.cards[id]=Object.assign(saved.cards[id]||{},{src:ta.value});save();}
+ function setIdle(){
+  outPane.classList.remove('ok','err');statusEm.textContent='hazır';
+  outBody.innerHTML='<span class="out-idle">▶ Çalıştır, sonucu burada gör</span>';
+ }
+ function run(){
+  const res=runPy(ta.value);
+  outBody.innerHTML='';
+  if(res.error){
+   outPane.classList.remove('ok');outPane.classList.add('err');statusEm.textContent='hata';
+   const b=document.createElement('div');b.className='err-box';
+   b.innerHTML='<div class="err-type">'+esc(res.error.type)+': '+esc(res.error.msg)+'</div>'+
+    '<div class="err-line">satır '+res.error.line+(res.error.src?' · <code>'+esc(res.error.src)+'</code>':'')+'</div>'+
+    '<div class="err-hint">💡 '+esc(res.error.hint)+'</div>';
+   outBody.appendChild(b);
+  }else{
+   outPane.classList.remove('err');outPane.classList.add('ok');statusEm.textContent='çalıştı ✓';
+   if(res.out===''){outBody.innerHTML='<span class="out-empty">(hiçbir şey yazdırılmadı)</span>';}
+   else{
+    const lines=res.out.replace(/\n$/,'').split('\n');
+    lines.forEach((l,i)=>{
+     const d=document.createElement('div');d.className='out-line';d.style.setProperty('--i',Math.min(i,12));
+     d.textContent=l===''?'\u00a0':l;outBody.appendChild(d);
+    });
+   }
+   if(res.truncated){const t=document.createElement('div');t.className='trunc';
+    t.textContent='✂ Çıktı çok uzundu, ilk bölümü gösterildi.';outBody.appendChild(t);}
+  }
+  outBody.scrollTop=0;
+  if(!card.ran){card.ran=true;saved.cards[id]=Object.assign(saved.cards[id]||{},{ran:true});save();progress();}
+  clearTimeout(card.flashT);
+  runBtn.classList.add('did');runBtn.textContent='✓ Çalıştı';
+  card.flashT=setTimeout(()=>{runBtn.classList.remove('did');runBtn.textContent='▶ Çalıştır';},650);
+ }
+ ta.value=(st.src!==undefined)?st.src:orig;
+ paint();size();refreshEdit();
+ ta.addEventListener('input',()=>{paint();size();refreshEdit();persist();});
+ ta.addEventListener('scroll',sync);
+ ta.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();return;}
+  if(e.key==='Tab'){e.preventDefault();
+   const s=ta.selectionStart,en=ta.selectionEnd;
+   ta.value=ta.value.slice(0,s)+'    '+ta.value.slice(en);
+   ta.selectionStart=ta.selectionEnd=s+4;
+   paint();size();refreshEdit();persist();return;}
+  if(e.key==='Escape'){ta.blur();}
+ });
+ runBtn.addEventListener('click',run);
+ $('.copy',el).addEventListener('click',()=>copyText(ta.value).then(()=>toast('Kod kopyalandı 📋')).catch(()=>toast('Kopyalanamadı 😕')));
+ undoBtn.addEventListener('click',()=>{ta.value=orig;paint();size();refreshEdit();persist();setIdle();toast('Özgün örnek geri geldi ↺');});
+ if(isFree){
+  $('.dl',el).addEventListener('click',()=>{
+   const blob=new Blob([ta.value+'\n'],{type:'text/plain;charset=utf-8'});
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='benim_kodum.py';
+   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),800);
+   toast('benim_kodum.py indirildi 📥');
+  });
+  $('.clear',el).addEventListener('click',()=>{
+   const snap=ta.value;if(!snap){toast('Zaten boş 🙂');return;}
+   ta.value='';paint();size();refreshEdit();setIdle();persist();ta.focus();
+   toast('Temizlendi',()=>{ta.value=snap;paint();size();refreshEdit();persist();},'Geri Al');
+  });
+  $$('.idea',el).forEach(b=>b.addEventListener('click',()=>{
+   const snip=IDEAS[+b.dataset.i].c;
+   ta.value+=(ta.value&&!ta.value.endsWith('\n')?'\n':'')+snip;
+   paint();size();refreshEdit();persist();
+   ta.focus();ta.selectionStart=ta.selectionEnd=ta.value.length;sync();
+  }));
+ }
+ card.run=run;card.size=size;card.setIdle=setIdle;
+ card.restore=v=>{ta.value=v;paint();size();refreshEdit();};
+ cards.push(card);
+ return card;
+}
+SECTIONS.forEach(s=>s.cards.forEach(c=>makeCard($('#card-'+c.id),c.code,false)));
+makeCard($('#card-free'),FREE.code,true);
+
+/* ═══════════════ HERO ═══════════════ */
+const HERO_SRC='print("Merhaba, Dünya!")';
+let heroT=0;
+$('#heroRun').addEventListener('click',()=>{
+ const r=runPy(HERO_SRC);
+ $('#heroOutTx').textContent=r.out?r.out.replace(/\n$/,''):'…';
+ $('#heroOut').classList.add('on');
+ const b=$('#heroRun');
+ clearTimeout(heroT);b.classList.add('did');b.textContent='✓ Çalıştı';
+ heroT=setTimeout(()=>{b.classList.remove('did');b.textContent='▶ Çalıştır';},700);
+});
+$('#heroCopy').addEventListener('click',()=>copyText(HERO_SRC).then(()=>toast('Kod kopyalandı 📋')).catch(()=>toast('Kopyalanamadı 😕')));
+$('#brandBtn').addEventListener('click',()=>scrollTo({top:0,behavior:REDUCED?'auto':'smooth'}));
+
+/* ═══════════════ İLERLEME ═══════════════ */
+const progEl=$('#prog');let celebrated=false;
+function progress(){
+ const n=cards.filter(c=>!c.isFree&&c.ran).length;
+ $('#progNum').textContent=n+'/'+TOTAL;
+ $('#progFill').style.width=(n/TOTAL*100)+'%';
+ const done=n===TOTAL;
+ progEl.classList.toggle('done',done);
+ if(done&&!celebrated){celebrated=true;progEl.classList.add('pulse');
+  setTimeout(()=>progEl.classList.remove('pulse'),700);
+  toast('Hepsini denedin! Harikasın 🎉');}
+}
+progress();
+
+/* ═══════════════ ÜST ARAÇLAR ═══════════════ */
+$('#runAll').addEventListener('click',()=>{
+ const list=cards.filter(c=>!c.isFree);
+ list.forEach((c,i)=>setTimeout(()=>c.run(),REDUCED?0:i*80));
+ setTimeout(()=>toast(list.length+' örnek çalıştırıldı ✓'),REDUCED?50:list.length*80+150);
+});
+$('#resetAll').addEventListener('click',()=>{
+ const snap=JSON.parse(JSON.stringify(saved.cards||{}));
+ const srcs=cards.map(c=>({c,v:c.ta.value}));
+ saved.cards={};save();celebrated=false;
+ cards.forEach(c=>{c.restore(c.orig);c.setIdle();c.ran=false;});
+ progress();
+ toast('Her şey başa alındı',()=>{
+  saved.cards=snap;save();
+  srcs.forEach(({c,v})=>{c.restore(v);c.ran=!!(snap[c.id]&&snap[c.id].ran);});
+  progress();
+ },'Geri Al');
+});
+const bigBtn=$('#bigBtn');
+function renderBig(){const on=document.body.classList.contains('big');
+ bigBtn.classList.toggle('active',on);bigBtn.setAttribute('aria-pressed',String(on));}
+if(saved.big)document.body.classList.add('big');
+renderBig();
+bigBtn.addEventListener('click',()=>{
+ const on=document.body.classList.toggle('big');
+ saved.big=on;save();renderBig();
+ requestAnimationFrame(()=>cards.forEach(c=>c.size()));
+ toast(on?'Yazılar büyütüldü 🔍':'Yazı boyutu normale döndü');
+});
+
+/* ═══════════════ TOAST & KOPYA ═══════════════ */
+const toastEl=$('#toast'),toastTx=$('#toastTx'),toastAct=$('#toastAct');
+let toastT=0;
+function toast(msg,undoFn,undoLabel){
+ toastTx.textContent=msg;
+ if(undoFn){toastAct.hidden=false;toastAct.textContent=undoLabel||'Geri Al';
+  toastAct.onclick=()=>{undoFn();hideToast();};}
+ else{toastAct.hidden=true;toastAct.onclick=null;}
+ toastEl.classList.add('show');
+ clearTimeout(toastT);toastT=setTimeout(hideToast,undoFn?6000:2300);
+}
+function hideToast(){toastEl.classList.remove('show');}
+function copyText(t){
+ if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);
+ return new Promise((res,rej)=>{try{
+  const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';
+  document.body.appendChild(ta);ta.select();
+  const ok=document.execCommand('copy');ta.remove();ok?res():rej(new Error('copy'));
+ }catch(e){rej(e);}});
+}
+
+/* ═══════════════ SCROLLSPY & GİRİŞ ANİMASYONU ═══════════════ */
+const chips=$$('.nchip');
+const secIds=NAVLIST.map(n=>n.id);
+function setCur(id){chips.forEach(ch=>ch.classList.toggle('cur',ch.dataset.sec===id));}
+if('IntersectionObserver' in window){
+ const spy=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id==='hero'?null:e.target.id);});
+ },{rootMargin:'-35% 0px -55% 0px',threshold:0});
+ ['hero',...secIds].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el);});
+ const ro=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});
+ },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ $$('.reveal').forEach(el=>ro.observe(el));
+}else{
+ $$('.reveal').forEach(el=>el.classList.add('in'));
+}
+
+/* Yeniden boyutlandırmada editör yükseklikleri */
+let rzT=0;
+addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>cards.forEach(c=>c.size()),150);});
+})();
+</script>
+</body>
+</html>
