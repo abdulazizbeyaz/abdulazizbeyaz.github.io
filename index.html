@@ -3,136 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abdulaziz BEYAZ - Bilişim Teknolojileri Öğretmeni</title>
+  <title>Abdulaziz BEYAZ</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.55; padding: 24px 12px; }
-    .page { max-width: 820px; margin: 0 auto; background: #fff; padding: 36px; border-radius: 10px; border: 1px solid #e2e8f0; }
-    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-bottom: 20px; border-bottom: 2px solid #0f172a; margin-bottom: 20px; }
-    .profile { display: flex; align-items: center; gap: 16px; }
-    .avatar { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 2px solid #cbd5e1; }
-    h1 { font-size: 26px; color: #0f172a; }
-    .role { font-size: 15.5px; color: #2563eb; font-weight: 600; }
-    .btns { display: flex; gap: 8px; }
-    .btn { padding: 8px 14px; font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 6px; }
-    .btn-blue { background: #2563eb; color: #fff; }
-    .btn-gray { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
-    .social-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font-size: 13.5px; font-weight: 500; color: #334155; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; text-decoration: none; transition: all 0.2s; }
-    a.pill:hover { background: #e0f2fe; color: #0284c7; border-color: #bae6fd; }
-    section { margin-bottom: 24px; }
-    h2 { font-size: 16px; text-transform: uppercase; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-bottom: 12px; }
-    p, li { font-size: 14.5px; color: #334155; }
-    .item { margin-bottom: 16px; }
-    .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
-    .title { font-weight: 700; color: #0f172a; }
-    .date { font-size: 13.5px; color: #64748b; }
-    .sub { font-size: 14px; color: #475569; font-weight: 500; margin-bottom: 4px; }
-    ul { padding-left: 18px; }
-    li { margin-bottom: 4px; }
-    .skill { font-size: 14.5px; margin-bottom: 6px; }
-    @media (max-width: 600px) { .page { padding: 20px; } }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card { text-align: center; }
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 26px; margin-bottom: 6px; }
+    .school { font-size: 15px; color: #64748b; }
   </style>
 </head>
 <body>
-  <div class="page">
-    <div class="header">
-      <div class="profile">
-        <img src="https://avatars.githubusercontent.com/u/48836900?v=4" alt="Abdulaziz BEYAZ" class="avatar" />
-        <div>
-          <h1>Abdulaziz BEYAZ</h1>
-          <div class="role">Bilişim Teknolojileri Öğretmeni</div>
-        </div>
-      </div>
-      <div class="btns">
-        
-        <a href="/game" class="btn btn-gray">🚀 Kodlama Oyunu</a>
-      </div>
-    </div>
-
-    <div class="social-pills">
-    <span class="pill">📍 Antalya, Türkiye</span>
-    <a href="mailto:azizbeyazz@gmail.com" class="pill">✉️ azizbeyazz@gmail.com</a>
-    <a href="https://www.linkedin.com/in/azovayt/" target="_blank" class="pill">💼 LinkedIn</a>
-    <a href="https://github.com/azovayt" target="_blank" class="pill">🐙 GitHub</a>
-    <a href="https://www.artstation.com/azovayt" target="_blank" class="pill">🎨 ArtStation</a>
-    </div>
-
-
-    <section>
-      <h2>Hakkında</h2>
-      <p>Hacettepe Üniversitesi Eğitim Fakültesi Bilgisayar ve Öğretim Teknolojileri Öğretmenliği mezunu, eğitim teknolojileri ile pedagojik yaklaşımları başarıyla sentezleyen yenilikçi bir Bilişim Teknolojileri Öğretmeniyim. Okul öncesi dönemden ilkokul ve ortaokul kademelerine kadar uzanan geniş bir öğrenci profiliyle çalışıyor; öğrencilerin yaş ve gelişim düzeylerine özel olarak tasarladığım LEGO Education (WeDo, SPIKE, Computer Science &amp; AI), MEB-KİT, Arduino, micro:bit, Scratch, ScratchJr, mBlock5, PictoBlox, MakeCode, mBot2, HaloCode ve Tinkercad atölyeleriyle onlara erken yaşlardan itibaren algoritma mantığı, problem çözme ve kodlama becerisi kazandırıyorum.</p>
-    </section>
-
-    <section>
-      <h2>Eğitim</h2>
-      <div class="item">
-        <div class="row"><span class="title">Bilgisayar ve Öğretim Teknolojileri Öğretmenliği, Lisans</span><span class="date">2017 - 2022</span></div>
-        <div class="sub">Hacettepe Üniversitesi Eğitim Fakültesi, Ankara</div>
-        <ul><li><strong>Teknik Dersler:</strong> Programlama Dilleri I-II, İnternet Tabanlı Programlama, Bilgisayar Ağları ve İletişim, İşletim Sistemleri, Proje Geliştirme ve Yönetimi, Algoritma, Enformasyon Tasarımı, Bilişim Yönetim Uygulaması, Eğitsel Oyun ve Oyunlaştırma, Eğitim Yazılımı Tasarlama Geliştirme ve Değerlendirme.</li></ul>
-      </div>
-      <div class="item">
-        <div class="row"><span class="title">Bilişim Teknolojileri (Ağ İşletmenliği Dalı), Lise</span><span class="date">2012 - 2016</span></div>
-        <div class="sub">Antalya Mesleki ve Teknik Anadolu Lisesi, Antalya</div>
-        <ul><li><strong>Teknik Dersler:</strong> Ağ Sistemleri ve Yönlendirme, Sunucu İşletim Sistemi, Açık Kaynak İşletim Sistemi, Bilişim Teknolojilerinin Temelleri, Programlama Temelleri, Temel Elektronik ve Ölçme, Paket Programlar.</li></ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>İş Deneyimi</h2>
-      <div class="item">
-        <div class="row"><span class="title">Robotik Kodlama Öğretmeni</span><span class="date">Eylül 2025 - Eylül 2026</span></div>
-        <div class="sub">Bricks 4 Kidz Konyaaltı, Antalya</div>
-        <ul>
-          <li>Bricks 4 Kidz'in özgün STEM müfredatı ve orijinal LEGO Education malzemeleriyle 4-13 yaş çocuklara proje tabanlı robotik kodlama eğitimi vererek ince motor becerileri, problem çözme, yaratıcılık ve ekip çalışmalarını geliştirdim.</li>
-          <li>Bricks 4 Kidz Konyaaltı atölyesinde, okul öncesi dönemden ilkokul ve ortaokul kademelerine kadar 70'ten fazla öğrenciyle LEGO Education, Scratch ve ScratchJr temelli robotik kodlama eğitimi verdim.</li>
-          <li>Kurumun iş birliği yaptığı biri kamu biri özel iki anaokulunda, 180'den fazla öğrenciye (5-6 yaş) bir eğitim-öğretim yılı boyunca LEGO Education ve ScratchJr ile robotik kodlama eğitimi verdim.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <div class="row"><span class="title">Bilişim Teknolojileri Öğretmeni, Stajyer</span><span class="date">Şubat 2021 - Mayıs 2021</span></div>
-        <div class="sub">Münevver Öztürk Ortaokulu, Ankara</div>
-        <ul>
-          <li>Sınıf yönetimini üstlenerek ortaokul seviyesindeki Scratch ve Tinkercad derslerini bizzat planlayıp işledim.</li>
-          <li>Üniversitede edindiğim teorik öğretim tasarımı ve pedagoji bilgilerini gerçek sınıf ortamında uygulayarak pratiğe dönüştürdüm.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <div class="row"><span class="title">Bilişim Teknolojileri Öğretmeni, Stajyer</span><span class="date">Ekim 2020 - Ocak 2021</span></div>
-        <div class="sub">Yasemin Karakaya Ortaokulu, Ankara</div>
-        <ul>
-          <li>Bilişim Teknolojileri derslerinde sınıf düzenini, öğrenci davranışlarını ve öğretmenin ders işleyiş yöntemlerini yerinde gözlemledim.</li>
-          <li>Okul ekosistemi ve öğretmenlik mesleğinin saha dinamikleri hakkında temel deneyim kazandım.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <div class="row"><span class="title">Bilgi İşlem, Stajyer</span><span class="date">Eylül 2015 - Haziran 2016</span></div>
-        <div class="sub">Akdeniz Elektrik Dağıtım A.Ş., Antalya</div>
-        <ul>
-          <li>Bilgi işlem uzmanlarının koordinasyonunda çalışarak bilgisayar, yazıcı ve ağ (network) arızalarının tespit ve onarım süreçlerinde ekibe aktif destek sağladım.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Yetenekler</h2>
-      <div class="skill"><strong>Robotik Kodlama:</strong> LEGO Education (WeDo, SPIKE, Computer Science &amp; AI), MEB-KİT, Arduino, micro:bit, mBot2, HaloCode</div>
-      <div class="skill"><strong>Blok Tabanlı Kodlama:</strong> Scratch, mBlock5, ScratchJr, PictoBlox, MakeCode, Autodesk Tinkercad, Code.org</div>
-      <div class="skill"><strong>Eğitim Teknolojileri:</strong> STEM Eğitimi, Eğitimde AI Araçları, Eğitsel Oyunlaştırma, Web 2.0 Araçları (Kahoot, Wordwall, Padlet, Quizizz)</div>
-    </section>
-
-    <section>
-      <h2>Sertifikalar ve Kurslar</h2>
-      <ul>
-        <li>JavaScript Temelleri - BTK Akademi (Şubat 2025)</li>
-        <li>Sıfırdan İleri Düzey Web Programlama - Techcareer.net (Şubat 2025)</li>
-        <li>108 Saatlik Bilgisayar Destekli 3D Tasarım ve Animasyon (3ds Max) - BELTEK (Haziran 2022)</li>
-        <li>108 Saatlik Görsel Programlama (C# ve .NET) - BELTEK (Mayıs 2022)</li>
-      </ul>
-    </section>
+  <div class="card">
+    <img src="https://avatars.githubusercontent.com/u/48836900?v=4" alt="Abdulaziz BEYAZ" class="avatar" />
+    <h1>Abdulaziz BEYAZ</h1>
+    <p class="school">Hacettepe Üniversitesi · BÖTE</p>
   </div>
 </body>
 </html>
